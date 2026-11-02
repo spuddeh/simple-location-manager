@@ -44,7 +44,7 @@ at the zip root exactly as the game expects.
    > the void.
    >
    > **Where to get it:** the mod page's **Files** tab > **API Info** (or the Manage Files edit menu),
-   > where Nexus still labels it **"Group ID"**. It is only visible to you, as the mod's author.
+   > where Nexus labels it **"File ID"**. It is only visible to you, as the mod's author.
    >
    > **Do NOT take it from the public v1 API.** That endpoint has a field also called `file_id`, it is a
    > **different id space**, and the wrong value looks entirely plausible — it fails only at release time.
