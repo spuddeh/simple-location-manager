@@ -3,6 +3,7 @@
 ### [Unreleased - v1.7.1]
 - Fix: A damaged locations or settings file no longer leaves the location list blank and the mod not loading. The damaged file is kept beside it with "corrupt" in its name, and the copy from your previous save is loaded instead.
 - Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save. Each save also keeps the previous file as a backup.
+- Fix: While searching in the District view, the location count at the bottom of the window now shows how many locations match. It counted only your favourites.
 - Fix: A long location list no longer slows the game while the CET overlay is open. Only the locations on screen are drawn, so hundreds of saved locations cost about the same as a handful.
 
 ### v1.7.0

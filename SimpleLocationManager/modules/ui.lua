@@ -1742,6 +1742,7 @@ local function DrawLocationsTab()
                 if not districts[dName][sName] then districts[dName][sName] = {} end
 
                 table.insert(districts[dName][sName], loc)
+                filteredLocationCount = filteredLocationCount + 1
             end
         end
 
