@@ -3,6 +3,7 @@
 ### [Unreleased - v1.7.1]
 - Fix: A damaged locations or settings file no longer leaves the location list blank and the mod not loading. The damaged file is kept beside it with "corrupt" in its name, and the copy from your previous save is loaded instead.
 - Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save. Each save also keeps the previous file as a backup.
+- Fix: A long location list no longer slows the game while the CET overlay is open. Only the locations on screen are drawn, so hundreds of saved locations cost about the same as a handful.
 
 ### v1.7.0
 - New: Translations. The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. Adding a language takes a single file in the mod's lang folder - see the Translating article.

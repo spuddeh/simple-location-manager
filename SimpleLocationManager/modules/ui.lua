@@ -1386,6 +1386,37 @@ local function DrawLocationRow(loc, uniqueSuffix)
     return true
 end
 
+-- Height of each row as last drawn, keyed by location id and list. A row outside the list's
+-- visible area is replaced by a Dummy of that height, so the scrollbar and scroll position
+-- stay the same while only the rows on screen cost anything. Heights depend on the width the
+-- text wraps to and on which detail lines are shown, so the cache is dropped when either changes.
+local rowHeights = {}
+local rowHeightsLayout = nil
+
+local function InvalidateRowHeightsOnLayoutChange(width)
+    local s = Logic.settings
+    local layout = width .. "|" .. tostring(s.showCoords) .. tostring(s.showDistrict) ..
+        tostring(s.showSourceInfo) .. tostring(s.groupBy)
+    if layout ~= rowHeightsLayout then
+        rowHeights = {}
+        rowHeightsLayout = layout
+    end
+end
+
+--- DrawLocationRow, or a Dummy of the same height when the row cannot be seen. A row with
+--- no recorded height is drawn, which is what records it.
+local function DrawLocationRowClipped(loc, uniqueSuffix)
+    local key = loc.id .. uniqueSuffix
+    local h = rowHeights[key]
+    if h and not ImGui.IsRectVisible(1, h) then
+        ImGui.Dummy(1, h)
+        return
+    end
+    DrawLocationRow(loc, uniqueSuffix)
+    local _, drawnH = ImGui.GetItemRectSize()
+    rowHeights[key] = drawnH
+end
+
 --- Draw the Locations Tab Content
 local function DrawLocationsTab()
     -- Helpers
@@ -1569,6 +1600,8 @@ local function DrawLocationsTab()
     -- Recalculate available height after header
     local _, remainingH = ImGui.GetContentRegionAvail()
     ImGui.BeginChild("LocList", availW, remainingH, false, 0)
+    -- Read inside the child, so a scrollbar appearing narrows the width the rows wrap to.
+    InvalidateRowHeightsOnLayoutChange(ImGui.GetContentRegionAvail())
 
     -- 2a. Favorites Section
     local filteredFavorites = {}
@@ -1599,7 +1632,7 @@ local function DrawLocationsTab()
                 for _, loc in ipairs(filteredFavorites) do
                     ImGui.TableNextRow()
                     ImGui.TableSetColumnIndex(0)
-                    DrawLocationRow(loc, "Fav")
+                    DrawLocationRowClipped(loc, "Fav")
                 end
                 ImGui.EndTable()
             end
@@ -1664,7 +1697,7 @@ local function DrawLocationsTab()
                     for _, loc in ipairs(catLocs) do
                         ImGui.TableNextRow()
                         ImGui.TableSetColumnIndex(0)
-                        DrawLocationRow(loc, "Cat")
+                        DrawLocationRowClipped(loc, "Cat")
                     end
                     ImGui.EndTable()
                 end
@@ -1690,7 +1723,7 @@ local function DrawLocationsTab()
                 for _, loc in ipairs(flatLocs) do
                     ImGui.TableNextRow()
                     ImGui.TableSetColumnIndex(0)
-                    DrawLocationRow(loc, "AZ")
+                    DrawLocationRowClipped(loc, "AZ")
                 end
                 ImGui.EndTable()
             end
@@ -1777,7 +1810,7 @@ local function DrawLocationsTab()
                         for _, loc in ipairs(dogtownLocs) do
                             ImGui.TableNextRow()
                             ImGui.TableSetColumnIndex(0)
-                            DrawLocationRow(loc, "Dogtown")
+                            DrawLocationRowClipped(loc, "Dogtown")
                         end
                         ImGui.EndTable()
                     end
@@ -1814,7 +1847,7 @@ local function DrawLocationsTab()
                                 for _, loc in ipairs(locs) do
                                     ImGui.TableNextRow()
                                     ImGui.TableSetColumnIndex(0)
-                                    DrawLocationRow(loc, dName .. sName)
+                                    DrawLocationRowClipped(loc, dName .. sName)
                                 end
                                 ImGui.EndTable()
                             end
