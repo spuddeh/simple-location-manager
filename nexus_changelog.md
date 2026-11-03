@@ -1,6 +1,10 @@
 # Simple Location Manager — Nexus Changelogs
 
-### [Unreleased - v1.7.0]
+### [Unreleased - v1.7.1]
+- Fix: A damaged locations or settings file no longer leaves the location list blank and the mod not loading. The damaged file is kept beside it with "corrupt" in its name, and the copy from your previous save is loaded instead.
+- Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save. Each save also keeps the previous file as a backup.
+
+### v1.7.0
 - New: Translations. The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. Adding a language takes a single file in the mod's lang folder - see the Translating article.
 - New: District names come from the game, so they appear in your own language and match the world map, in every language the game ships. Nothing needs translating for this - the names are the game's own.
 - New: The categories the mod comes with are translated too. Categories you made yourself stay as you named them.

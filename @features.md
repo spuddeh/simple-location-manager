@@ -23,5 +23,6 @@
 - [x] Console logging at a chosen level (Off, Error, Warn, Info, Debug), covering both the CET console and the mod's own log file. Output the user asked for by pressing a button is never suppressed.
 - [x] Optional Window Utils integration: grid snapping, animation and window management when the library is installed.
 - [x] Per-save persistence.
+- [x] Locations and settings files are replaced whole on save, with the previous file kept as `.bak`. A file that fails to decode is renamed aside and the `.bak` is loaded, so the mod still starts.
 
 ## Planned

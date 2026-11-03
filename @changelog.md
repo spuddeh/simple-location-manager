@@ -2,6 +2,12 @@
 
 Notable changes to Simple Location Manager. Versioning is semantic (MAJOR.MINOR.PATCH). Preset companion files carry their own suffixed tags and track their history independently.
 
+## [Unreleased - v1.7.1]
+- Fix: `Logic.Load` decoded both files with a bare `json.decode`, so a file cut off mid-write threw out of `Logic.Init` and ended `onInit` before presets, the UI and the `OnGameAttached` observer were set up: a blank list and a dead mod. Seen on a 138 KB `locations.json` that ended inside a key after a 412-entry preset import. `ReadJsonFile` decodes under `pcall`.
+- Fix: `LoadJsonFile` renames a file that fails to decode to `<name>.corrupt-<time>.json`, with a counter if that name is taken, then loads `<name>.json.bak`. A bad file left in place would be rotated into `.bak` by the next save, over the good copy.
+- Fix: `Logic.Save` opened the real file with `"w"`, which empties it before writing, so a crash or close during the write left it truncated. `WriteJsonFile` writes `<name>.json.tmp`, checks the write, then moves the old file to `.bak` and the `.tmp` into place. CET's sandboxed `os.rename` refuses an existing target on Windows, so `.bak` is removed first. A crash between the two renames leaves no `.json`, and the load falls back to `.bak`.
+- Note: Checked offline under LuaJIT with CET's `json.lua` against the truncated file: the mod loads with an empty list and keeps the file aside, saves leave no `.tmp`, and a truncated or missing `.json` loads from `.bak`.
+
 ## v1.7.0
 - Removed: Lazy Mode. The `lazyMode` setting, its checkbox and the gate around the teleport button are gone; the button is drawn unconditionally on every location row. `Logic.Save` writes only keys present in `defaultSettings`, so dropping the key removes it from `settings.json` on the next save with no migration. The Safety Protocol modal stays, under a `Teleport` heading where the checkbox was, and `lazyModeDisclaimer.md` is renamed `teleportDisclaimer.md`.
 - Feature: `Remove Preset Locations`. `Impex.GetOrphanedPresets` groups locations by `sourceDetail` where `sourceType` names a preset, and reports only those whose file is absent from the presets directory. No presets ship with the mod - each is a separate download that drops its `.txt` in - so a missing directory is the ordinary state of an install with no presets, and locations naming a preset are what prove one was there.

@@ -182,6 +182,91 @@ Logic.currentMappinID = nil
 local LOCATIONS_FILE = "locations.json"
 local SETTINGS_FILE = "settings.json"
 
+--- Reads and decodes one JSON file.
+---@return table|nil data
+---@return string|nil err nil when the file is absent or empty, which is not an error
+local function ReadJsonFile(path)
+    local f = io.open(path, "r")
+    if not f then return nil, nil end
+    local content = f:read("*a")
+    f:close()
+    if not content or content == "" then return nil, nil end
+
+    local ok, data = pcall(json.decode, content)
+    if not ok then return nil, tostring(data) end
+    if type(data) ~= "table" then return nil, "not a JSON object" end
+    return data, nil
+end
+
+--- Loads a data file, falling back to the copy kept by the previous save. A file that does
+--- not decode is renamed aside rather than left in place, so the next save cannot write over
+--- the only copy of what it held.
+---@return table|nil data
+local function LoadJsonFile(path)
+    local data, err = ReadJsonFile(path)
+    if data then return data end
+
+    if err then
+        -- A file left in place would be rotated into .bak by the next save, over the good copy.
+        local stem = path:gsub("%.json$", "") .. ".corrupt-" .. os.time()
+        local aside, moved
+        for n = 0, 9 do
+            aside = stem .. (n > 0 and ("-" .. n) or "") .. ".json"
+            moved = os.rename(path, aside)
+            if moved then break end
+        end
+        Utils.Error(path .. " could not be read (" .. err .. "). " ..
+            (moved and ("Kept as " .. aside .. ".") or "It could not be renamed and is left in place."))
+    end
+
+    local backup, backupErr = ReadJsonFile(path .. ".bak")
+    if backup then
+        Utils.Warn("Loaded " .. path .. " from the copy kept by the previous save.")
+        return backup
+    end
+    if backupErr then
+        Utils.Error(path .. ".bak could not be read either (" .. backupErr .. ").")
+    end
+    return nil
+end
+
+--- Writes a data file without ever leaving it half-written: the new content goes to a .tmp
+--- file first, and replaces the real one only once it is complete. The file it replaces
+--- is kept as .bak, which is what LoadJsonFile falls back to.
+---@return boolean ok
+local function WriteJsonFile(path, data)
+    local okEncode, encoded = pcall(json.encode, data)
+    if not okEncode then
+        Utils.Error("Failed to encode " .. path .. ": " .. tostring(encoded))
+        return false
+    end
+
+    local tmp = path .. ".tmp"
+    local f = io.open(tmp, "w")
+    if not f then
+        Utils.Error("Failed to open " .. tmp .. " for writing.")
+        return false
+    end
+    local written, writeErr = f:write(encoded)
+    f:close()
+    if not written then
+        Utils.Error("Failed to write " .. tmp .. ": " .. tostring(writeErr))
+        os.remove(tmp)
+        return false
+    end
+
+    -- os.rename on Windows refuses an existing target, so each step clears its target first.
+    local bak = path .. ".bak"
+    os.remove(bak)
+    os.rename(path, bak)
+    local renamed, renameErr = os.rename(tmp, path)
+    if not renamed then
+        Utils.Error("Failed to replace " .. path .. ": " .. tostring(renameErr))
+        return false
+    end
+    return true
+end
+
 --- Initialize the module
 function Logic.Init()
     for k, v in pairs(Logic.defaultSettings) do
@@ -198,58 +283,44 @@ end
 --- Load data from JSON
 function Logic.Load()
     -- 1. Load Settings
-    local sFile = io.open(SETTINGS_FILE, "r")
-    if sFile then
-        local content = sFile:read("*a")
-        sFile:close()
-        if content and content ~= "" then
-            local data = json.decode(content)
-            if data then
-                for k, v in pairs(Logic.defaultSettings) do
-                    if data[k] ~= nil then
-                        Logic.settings[k] = data[k]
-                    end
-                end
+    local sData = LoadJsonFile(SETTINGS_FILE)
+    if sData then
+        for k, v in pairs(Logic.defaultSettings) do
+            if sData[k] ~= nil then
+                Logic.settings[k] = sData[k]
             end
         end
     end
 
     -- 2. Load Locations (and check for legacy settings migration)
-    local lFile = io.open(LOCATIONS_FILE, "r")
-    if lFile then
-        local content = lFile:read("*a")
-        lFile:close()
-        if content and content ~= "" then
-            local data = json.decode(content)
-            if data then
-                Logic.locations = data.locations or {}
+    local data = LoadJsonFile(LOCATIONS_FILE)
+    if data then
+        Logic.locations = type(data.locations) == "table" and data.locations or {}
 
-                -- MIGRATION: Ensure all locations have a category
-                for _, loc in ipairs(Logic.locations) do
-                    if not loc.category then
-                        loc.category = Logic.DEFAULT_CATEGORY
-                    end
-                end
-
-                -- MIGRATION: Check for legacy settings in locations.json
-                if data.settings then
-                    Utils.Info("Migrating settings from locations.json to settings.json...")
-                    local savedSettings = data.settings
-                    for k, v in pairs(Logic.defaultSettings) do
-                        if savedSettings[k] ~= nil then
-                            Logic.settings[k] = savedSettings[k]
-                        end
-                    end
-                    -- Trigger Save to write clean files (split locations and settings)
-                    Logic.Save()
-                end
-
-                -- MIGRATION: districts stored as display text. This is the earliest it can be
-                -- tried; UI.OnOverlayOpen tries again for the loads where the record store
-                -- was not up yet.
-                Logic.MigrateDistricts()
+        -- MIGRATION: Ensure all locations have a category
+        for _, loc in ipairs(Logic.locations) do
+            if not loc.category then
+                loc.category = Logic.DEFAULT_CATEGORY
             end
         end
+
+        -- MIGRATION: Check for legacy settings in locations.json
+        if data.settings then
+            Utils.Info("Migrating settings from locations.json to settings.json...")
+            local savedSettings = data.settings
+            for k, v in pairs(Logic.defaultSettings) do
+                if savedSettings[k] ~= nil then
+                    Logic.settings[k] = savedSettings[k]
+                end
+            end
+            -- Trigger Save to write clean files (split locations and settings)
+            Logic.Save()
+        end
+
+        -- MIGRATION: districts stored as display text. This is the earliest it can be
+        -- tried; UI.OnOverlayOpen tries again for the loads where the record store
+        -- was not up yet.
+        Logic.MigrateDistricts()
     end
 end
 
@@ -261,26 +332,10 @@ function Logic.Save()
         settingsToSave[k] = Logic.settings[k]
     end
 
-    local sFile = io.open(SETTINGS_FILE, "w")
-    if sFile then
-        sFile:write(json.encode(settingsToSave))
-        sFile:close()
-    else
-        Utils.Error("Failed to save settings.")
-    end
+    WriteJsonFile(SETTINGS_FILE, settingsToSave)
 
     -- 2. Save Locations (Clean, no settings)
-    local lData = {
-        locations = Logic.locations
-    }
-
-    local lFile = io.open(LOCATIONS_FILE, "w")
-    if lFile then
-        lFile:write(json.encode(lData))
-        lFile:close()
-    else
-        Utils.Error("Failed to save locations.")
-    end
+    WriteJsonFile(LOCATIONS_FILE, { locations = Logic.locations })
 end
 
 --- Generates a unique ID
