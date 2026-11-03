@@ -1,10 +1,10 @@
 # Simple Location Manager — Nexus Changelogs
 
-### [Unreleased - v1.7.1]
-- Fix: A damaged locations or settings file no longer leaves the location list blank and the mod not loading. The damaged file is kept beside it with "corrupt" in its name, and the copy from your previous save is loaded instead.
-- Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save. Each save also keeps the previous file as a backup.
-- Fix: While searching in the District view, the location count at the bottom of the window now shows how many locations match. It counted only your favourites.
-- Fix: A long location list no longer slows the game while the CET overlay is open. Only the locations on screen are drawn, so hundreds of saved locations cost about the same as a handful.
+### v1.7.1
+- Fix: A damaged locations or settings file no longer leaves the location list blank.
+- Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save.
+- Fix: A long location list no longer slows the game while the CET overlay is open.
+- Fix: The location count while searching in the District view now shows how many locations match.
 
 ### v1.7.0
 - New: Translations. The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. Adding a language takes a single file in the mod's lang folder - see the Translating article.
@@ -150,8 +150,14 @@ The history no longer fits one Nexus comment (5000 char limit), so it is 3 posts
 ```
 [color=#ffff00][size=5][b]- Changes -[/b][/size][/color]
 
+[b][size=3]Version 1.7.1[/size][/b]
+[list][*]Fix: A damaged locations or settings file no longer leaves the location list blank.
+[*]Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save.
+[*]Fix: A long location list no longer slows the game while the CET overlay is open.
+[*]Fix: The location count while searching in the District view now shows how many locations match.
+[/list]
 [b][size=3]Version 1.7.0[/size][/b]
-[list][*]New: Translations. The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. Adding a language takes a single file in the mod's lang folder - see the Translating article.
+[spoiler][list][*]New: Translations. The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. Adding a language takes a single file in the mod's lang folder - see the Translating article.
 [*]New: District names come from the game, so they appear in your own language and match the world map, in every language the game ships. Nothing needs translating for this - the names are the game's own.
 [*]New: The categories the mod comes with are translated too. Categories you made yourself stay as you named them.
 [*]New: Remove Preset Locations, in Settings. Uninstall a preset and its locations stay behind; this lists the presets whose file is gone and clears them out, one preset at a time. Tick a preset on the left and the right side names every location it would remove, so nothing goes without you seeing it first. A location you had edited yourself is listed separately and kept, becoming your own, unless you tick the box to delete those too.
@@ -164,10 +170,10 @@ The history no longer fits one Nexus comment (5000 char limit), so it is 3 posts
 [*]Fix: A category whose name differed from one you already had only by capitals - "bar" where you have "Bar" - could be created as a second category, and deleting either one then removed both. Typing a name that already exists now uses the category you have, and says which.
 [*]Note: Cyrillic, Polish, Czech, Turkish, Chinese, Japanese and Korean need CET's own font language setting changed, in its config.json. CET draws this window and loads one alphabet at a time, which is not something a mod can set.
 [*]Minor code improvements
-[/list]
+[/list][/spoiler]
 ```
 
-> Character count: 3344 / 5000
+> Character count: 3799 / 5000
 
 ### Comment 2 - older versions
 
