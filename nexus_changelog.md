@@ -1,4 +1,4 @@
-# Simple Location Manager — Nexus Changelogs
+# Nexus Changelogs for Simple Location Manager
 
 ### v1.7.1
 - Fix: A damaged locations or settings file no longer leaves the location list blank.

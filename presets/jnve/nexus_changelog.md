@@ -1,4 +1,4 @@
-# Japantown North Verticality Expanded - Simple Location Manager Preset — Nexus Changelogs
+# Nexus Changelogs for Japantown North Verticality Expanded - Simple Location Manager Preset
 
 ### 1.0.1
 - Updated names and descriptions for Zone 3 locations based on feedback from LordTrilobite
