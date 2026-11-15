@@ -1,1 +1,1 @@
-Save locations with custom names and descriptions. SLM automatically organises them by District, so you never lose a spot again. Features custom categories, map pins, search features, and instant teleport. Simple, powerful, and clean.
+Save spots in Night City with names and descriptions, then teleport back to them. SLM sorts them by district, with custom categories, favourites, map pins and search. Import and export lets you share them, and AMM locations import too.
