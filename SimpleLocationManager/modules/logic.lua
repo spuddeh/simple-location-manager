@@ -867,6 +867,16 @@ local function OwnsTrackedSlot()
     return tracked ~= nil and tracked == Logic.currentMappinID.value
 end
 
+-- Map Waypoint Bug Fixes 1.2.0 adds MappinSystem.TrackMappinByID and reports its version as
+-- major * 10000 + minor * 100 + patch. Missing (not installed, or an older version), the pin is
+-- registered untracked and its route appears once the world map is opened.
+local TRACKING_API_VERSION = 10200
+
+local function HasTrackingApi()
+    local ok, version = pcall(function() return Game.MapWaypointBugFixes_Version() end)
+    return ok and type(version) == "number" and version >= TRACKING_API_VERSION
+end
+
 --- Set a custom Map Pin
 function Logic.SetMappin(loc)
     Logic.ClearMappin() -- Clear existing first
@@ -885,16 +895,20 @@ function Logic.SetMappin(loc)
         mappinData.debugCaption = MAPPIN_TAG .. (loc.name or "")
     end)
 
-    -- CustomPositionVariant means "this is the player's waypoint", so the game adopts the
-    -- newest routable one and the slot moves. Setting a pin is something the player asked
-    -- for, so the slot is taken rather than refused - but a waypoint that was already there
-    -- stops routing, and that is worth saying out loud. The check runs after ClearMappin,
-    -- so anything still tracked belongs to someone else.
+    -- Setting a pin is something the player asked for, so it takes the tracked slot rather
+    -- than refusing it: with the tracking API at once, without it when the world map next
+    -- opens and adopts the pin. A waypoint that was already tracked stops routing, and that
+    -- is worth saying out loud. The check runs after ClearMappin, so anything still tracked
+    -- belongs to someone else.
     local replacedTracked = GetTrackedMappinValue()
 
     local pos = Vector4.new(loc.pos.x, loc.pos.y, loc.pos.z, loc.pos.w)
 
-    Logic.currentMappinID = Game.GetMappinSystem():RegisterMappin(mappinData, pos)
+    local sys = Game.GetMappinSystem()
+    Logic.currentMappinID = sys:RegisterMappin(mappinData, pos)
+    if HasTrackingApi() then
+        sys:TrackMappinByID(Logic.currentMappinID)
+    end
     Utils.Debug("Mappin set for " .. loc.name)
 
     if replacedTracked then
