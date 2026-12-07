@@ -2,7 +2,7 @@
 
 Notable changes to Simple Location Manager. Versioning is semantic (MAJOR.MINOR.PATCH). Preset companion files carry their own suffixed tags and track their history independently.
 
-## [Unreleased - v1.8.0]
+## v1.8.0
 - Feature: `Logic.SetMappin` calls `MappinSystem.TrackMappinByID` right after `RegisterMappin` when `Game.MapWaypointBugFixes_Version()` answers 10200 or more (Map Waypoint Bug Fixes 1.2.0), so the route draws without the world map being opened. Detection runs under `pcall`; with an older or missing Map Waypoint Bug Fixes the pin is registered untracked and the world map adopts it when opened, as before.
 - Fix: A save keeps a registered pin and the tracked slot (measured on game 2.5: same id after a quicksave, a game restart and a load, caption empty). `InvalidateMappin` dropped the handle on `OnGameAttached`, so the pin a save brought back was never cleared and nothing could remove it. `RememberPin` keeps the latest 64 pin ids in `mappins.json` as decimal text (a NewMappinID value is 64-bit, wider than a JSON number); `ClearMappin` rebuilds each with `ULL` arithmetic and unregisters every one `GetMappin` still finds, untracking only when the slot holds one of them.
 - Note: Tested by the user in Testing: Set Pin route with no map open, a second pin replacing the first, the world-map fallback with Map Waypoint Bug Fixes 1.1.1, and a pin set before saving cleared after a load.

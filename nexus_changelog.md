@@ -1,6 +1,6 @@
 # Nexus Changelogs for Simple Location Manager
 
-### [Unreleased - v1.8.0]
+### v1.8.0
 - New: With Map Waypoint Bug Fixes 1.2.0 or newer, setting a map pin shows its GPS route straight away, without opening the map.
 - Fix: Loading a save no longer leaves an old map pin behind that the mod cannot remove.
 
