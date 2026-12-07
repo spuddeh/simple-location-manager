@@ -182,6 +182,13 @@ Logic.currentMappinID = nil
 local LOCATIONS_FILE = "locations.json"
 local SETTINGS_FILE = "settings.json"
 
+-- Ids of the pins this mod registered, most recent last. A save keeps a registered pin and the
+-- tracked slot but not the pin's caption, and the handle in currentMappinID is Lua state that a
+-- load, a CET reload or a game restart drops, so these ids are what finds this mod's pins again.
+local PINS_FILE = "mappins.json"
+local MAX_REMEMBERED_PINS = 64
+Logic.knownPinIds = {}
+
 --- Reads and decodes one JSON file.
 ---@return table|nil data
 ---@return string|nil err nil when the file is absent or empty, which is not an error
@@ -290,6 +297,11 @@ function Logic.Load()
                 Logic.settings[k] = sData[k]
             end
         end
+    end
+
+    local pins = LoadJsonFile(PINS_FILE)
+    if pins and type(pins.ids) == "table" then
+        Logic.knownPinIds = pins.ids
     end
 
     -- 2. Load Locations (and check for legacy settings migration)
@@ -860,11 +872,33 @@ local function GetTrackedMappinValue()
     return value
 end
 
---- True while the tracked waypoint slot holds this mod's own pin.
-local function OwnsTrackedSlot()
-    if not Logic.currentMappinID then return false end
-    local tracked = GetTrackedMappinValue()
-    return tracked ~= nil and tracked == Logic.currentMappinID.value
+--- A pin id as decimal text: a NewMappinID value is a 64-bit integer, wider than a JSON number.
+local function PinKey(id)
+    return (tostring(id.value):gsub("ULL$", ""))
+end
+
+--- The NewMappinID a PinKey names, or nil for anything that is not one.
+local function PinFromKey(key)
+    if type(key) ~= "string" or not key:match("^%d+$") then return nil end
+    local value = 0ULL
+    for i = 1, #key do
+        value = value * 10ULL + (key:byte(i) - 48)
+    end
+    local id = NewMappinID.new()
+    id.value = value
+    return id
+end
+
+local function RememberPin(id)
+    local key = PinKey(id)
+    for i = #Logic.knownPinIds, 1, -1 do
+        if Logic.knownPinIds[i] == key then table.remove(Logic.knownPinIds, i) end
+    end
+    table.insert(Logic.knownPinIds, key)
+    while #Logic.knownPinIds > MAX_REMEMBERED_PINS do
+        table.remove(Logic.knownPinIds, 1)
+    end
+    WriteJsonFile(PINS_FILE, { ids = Logic.knownPinIds })
 end
 
 -- Map Waypoint Bug Fixes 1.2.0 adds MappinSystem.TrackMappinByID and reports its version as
@@ -906,6 +940,7 @@ function Logic.SetMappin(loc)
 
     local sys = Game.GetMappinSystem()
     Logic.currentMappinID = sys:RegisterMappin(mappinData, pos)
+    RememberPin(Logic.currentMappinID)
     if HasTrackingApi() then
         sys:TrackMappinByID(Logic.currentMappinID)
     end
@@ -916,32 +951,44 @@ function Logic.SetMappin(loc)
     end
 end
 
---- Clear the current Map Pin
+--- Clear this mod's Map Pin, and any earlier one a loaded save brought back.
 function Logic.ClearMappin()
-    if not Logic.currentMappinID then return end
-
     local sys = Game.GetMappinSystem()
     if not sys then
         Logic.currentMappinID = nil
         return
     end
 
-    -- UntrackMappin takes no argument and clears whatever is in the slot, so it is only
-    -- called once the slot is known to hold this mod's pin. Untracking anything else would
-    -- take the player's own route away.
-    if OwnsTrackedSlot() then
-        sys:UntrackMappin()
+    local pins = {}
+    if Logic.currentMappinID then
+        pins[PinKey(Logic.currentMappinID)] = Logic.currentMappinID
+    end
+    for _, key in ipairs(Logic.knownPinIds) do
+        if not pins[key] then pins[key] = PinFromKey(key) end
     end
 
-    sys:UnregisterMappin(Logic.currentMappinID)
+    -- UntrackMappin takes no argument and clears whatever is in the slot, so it is only
+    -- called once the slot is known to hold one of this mod's pins. Untracking anything else
+    -- would take the player's own route away.
+    local tracked = GetTrackedMappinValue()
+    local cleared = 0
+    for _, id in pairs(pins) do
+        if id and sys:GetMappin(id) then
+            if tracked and tracked == id.value then
+                sys:UntrackMappin()
+                tracked = nil
+            end
+            sys:UnregisterMappin(id)
+            cleared = cleared + 1
+        end
+    end
+
     Logic.currentMappinID = nil
-    Utils.Debug("Mappin cleared.")
+    if cleared > 0 then Utils.Debug("Mappin cleared.") end
 end
 
---- Drops the handle to a pin that no longer exists.
---- A NewMappinID is per-session: it does not survive a save/load, so the pin registered in
---- the previous session is already gone and the stored handle addresses nothing. Nothing is
---- unregistered here, because the id could by then belong to a pin this mod does not own.
+--- Drops the handle when a save loads. The save decides which of this mod's pins exist, and
+--- ClearMappin finds them by their remembered ids.
 function Logic.InvalidateMappin()
     Logic.currentMappinID = nil
 end
