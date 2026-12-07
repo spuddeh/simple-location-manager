@@ -20,7 +20,7 @@
 [*][b]Weather cycle.[/b] Setting a weather state stops the game changing it. Unlock it with the button in Settings, or right-click the padlock in the footer.[/*]
 [*][b]Import and export.[/b] Copy one location, a district, a set you pick or everything as a text string, to share or keep as a backup. Appearance Menu Mod locations import too, and AMM does not need to be installed.[/*]
 [*][b]Remove preset locations.[/b] When a preset is uninstalled, a button in Settings lists the presets whose file is gone and removes their locations, one preset at a time. Locations you edited are kept as your own, unless you tick the box to delete those too.[/*]
-[*][b]Translations.[/b] The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. A language is one file, see the [b]Translating[/b] article. Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] &gt; [font=Courier New]language[/font] setting changed, because CET loads one alphabet at a time.[/*]
+[*][b]Translations.[/b] The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. A language is one file, see the [b]Translating[/b] article. Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] > [font=Courier New]language[/font] setting changed, because CET loads one alphabet at a time.[/*]
 [*][b]Window Utils.[/b] With [url=https://www.nexusmods.com/cyberpunk2077/mods/26589]Window Utils[/url] installed, the window snaps to its grid, animates, and can be arranged with your other mod windows.[/*]
 [*][b]Settings[/b] for:
 [list]
@@ -73,7 +73,7 @@ The mod reads its interface text from JSON files, one per language, in its [font
 [list]
 [*]Copy [font=Courier New]en-us.json[/font], name the copy for your language code, and translate the values.[/*]
 [*]Anything you leave untranslated shows in English.[/*]
-[*]Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] &gt; [font=Courier New]language[/font] setting changed. No mod can set it.[/*]
+[*]Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] > [font=Courier New]language[/font] setting changed. No mod can set it.[/*]
 [/list]
 [url=https://www.nexusmods.com/cyberpunk2077/articles/2337][b]The full guide to translating[/b][/url]
 [line]
@@ -91,8 +91,8 @@ AMM does not need to be installed for this.
 [font=Courier New]bin\x64\plugins\cyber_engine_tweaks\mods\AppearanceMenuMod\User\Locations[/font]
 to SLM's import folder
 [font=Courier New]bin\x64\plugins\cyber_engine_tweaks\mods\SimpleLocationManager\import[/font][/*]
-[*]In game, open SLM &gt; Settings &gt; Import &gt; the [b]AMM Bulk Import[/b] tab.[/*]
-[*]Click [b]Scan Directory &amp; Import[/b].[/*]
+[*]In game, open SLM > Settings > Import > the [b]AMM Bulk Import[/b] tab.[/*]
+[*]Click [b]Scan Directory & Import[/b].[/*]
 [/list][/*]
 [*][b]One location at a time.[/b] Paste the content of an AMM JSON file into the import box. It is recognised and converted.[/*]
 [/list]
