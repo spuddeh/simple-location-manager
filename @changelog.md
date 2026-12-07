@@ -2,7 +2,12 @@
 
 Notable changes to Simple Location Manager. Versioning is semantic (MAJOR.MINOR.PATCH). Preset companion files carry their own suffixed tags and track their history independently.
 
-## [Unreleased - v1.7.1]
+## [Unreleased - v1.8.0]
+- Feature: `Logic.SetMappin` calls `MappinSystem.TrackMappinByID` right after `RegisterMappin` when `Game.MapWaypointBugFixes_Version()` answers 10200 or more (Map Waypoint Bug Fixes 1.2.0), so the route draws without the world map being opened. Detection runs under `pcall`; with an older or missing Map Waypoint Bug Fixes the pin is registered untracked and the world map adopts it when opened, as before.
+- Fix: A save keeps a registered pin and the tracked slot (measured on game 2.5: same id after a quicksave, a game restart and a load, caption empty). `InvalidateMappin` dropped the handle on `OnGameAttached`, so the pin a save brought back was never cleared and nothing could remove it. `RememberPin` keeps the latest 64 pin ids in `mappins.json` as decimal text (a NewMappinID value is 64-bit, wider than a JSON number); `ClearMappin` rebuilds each with `ULL` arithmetic and unregisters every one `GetMappin` still finds, untracking only when the slot holds one of them.
+- Note: Tested by the user in Testing: Set Pin route with no map open, a second pin replacing the first, the world-map fallback with Map Waypoint Bug Fixes 1.1.1, and a pin set before saving cleared after a load.
+
+## v1.7.1
 - Fix: `Logic.Load` decoded both files with a bare `json.decode`, so a file cut off mid-write threw out of `Logic.Init` and ended `onInit` before presets, the UI and the `OnGameAttached` observer were set up: a blank list and a dead mod. Seen on a 138 KB `locations.json` that ended inside a key after a 412-entry preset import. `ReadJsonFile` decodes under `pcall`.
 - Fix: `LoadJsonFile` renames a file that fails to decode to `<name>.corrupt-<time>.json`, with a counter if that name is taken, then loads `<name>.json.bak`. A bad file left in place would be rotated into `.bak` by the next save, over the good copy.
 - Fix: `Logic.Save` opened the real file with `"w"`, which empties it before writing, so a crash or close during the write left it truncated. `WriteJsonFile` writes `<name>.json.tmp`, checks the write, then moves the old file to `.bak` and the `.tmp` into place. CET's sandboxed `os.rename` refuses an existing target on Windows, so `.bak` is removed first. A crash between the two renames leaves no `.json`, and the load falls back to `.bak`.

@@ -1,5 +1,9 @@
 # Nexus Changelogs for Simple Location Manager
 
+### [Unreleased - v1.8.0]
+- New: With Map Waypoint Bug Fixes 1.2.0 or newer, setting a map pin shows its GPS route straight away, without opening the map.
+- Fix: Loading a save no longer leaves an old map pin behind that the mod cannot remove.
+
 ### v1.7.1
 - Fix: A damaged locations or settings file no longer leaves the location list blank.
 - Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save.
@@ -150,12 +154,16 @@ The history no longer fits one Nexus comment (5000 char limit), so it is 3 posts
 ```
 [color=#ffff00][size=5][b]- Changes -[/b][/size][/color]
 
+[b][size=3]Version 1.8.0[/size][/b]
+[list][*]New: With Map Waypoint Bug Fixes 1.2.0 or newer, setting a map pin shows its GPS route straight away, without opening the map.
+[*]Fix: Loading a save no longer leaves an old map pin behind that the mod cannot remove.
+[/list]
 [b][size=3]Version 1.7.1[/size][/b]
-[list][*]Fix: A damaged locations or settings file no longer leaves the location list blank.
+[spoiler][list][*]Fix: A damaged locations or settings file no longer leaves the location list blank.
 [*]Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save.
 [*]Fix: A long location list no longer slows the game while the CET overlay is open.
 [*]Fix: The location count while searching in the District view now shows how many locations match.
-[/list]
+[/list][/spoiler]
 [b][size=3]Version 1.7.0[/size][/b]
 [spoiler][list][*]New: Translations. The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. Adding a language takes a single file in the mod's lang folder - see the Translating article.
 [*]New: District names come from the game, so they appear in your own language and match the world map, in every language the game ships. Nothing needs translating for this - the names are the game's own.
@@ -173,7 +181,7 @@ The history no longer fits one Nexus comment (5000 char limit), so it is 3 posts
 [/list][/spoiler]
 ```
 
-> Character count: 3799 / 5000
+> Character count: 4088 / 5000
 
 ### Comment 2 - older versions
 

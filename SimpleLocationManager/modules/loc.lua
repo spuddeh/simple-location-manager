@@ -2,7 +2,7 @@
 -- Mod Name: Simple Location Manager
 -- Author: Spuddeh
 -- Description: Loads the interface strings for the player's language.
--- Mod Version: 1.7.1
+-- Mod Version: 1.8.0
 -- Credits: community translators
 -------------------------------------------------------------------
 
