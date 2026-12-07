@@ -9,29 +9,29 @@ Ever found a preem photo spot, a hidden gem, or a great testing location, only t
 
 [color=#ffff00][size=5][b]Key Features[/b][/size][/color]
 [list]
-[*][b]Save Anywhere:[/b] Instantly record your position. Add custom names, descriptions, or let the mod auto-timestamp them.
-[*][b]Smart Organisation:[/b] Locations are automatically grouped by [b]District[/b] or [b]Category[/b], or shown as a flat [b]A-Z[/b] list.
-[*][b]Manual Coordinates:[/b] Save or teleport to a shared X/Y/Z (with optional Yaw) without typing a console command. Pastes CET teleport commands and AMM JSON too.
-[*][b]Favourites:[/b] Keep your most-used spots at the top of the list.
-[*][b]Custom Categories:[/b] Create your own categories (e.g., "Stunts", "Photos") and give them their own icons. Type a new category name while adding a location and click the symbol beside the box to pick its icon there and then. [b]Remove unused[/b] clears out any custom category nothing is filed under.
-[*][b]AMM Support:[/b] Import existing locations created for Appearance Menu Mod. [i]AMM is [b]not[/b] required for this to work.[/i]
-[*][b]Search:[/b] Filter by name, district, or description.
-[*][b]Import / Export:[/b] Share locations with your choombas! Copy a single spot, a whole district, a set you pick yourself, or your entire database to the clipboard as a text string.
-[*][b]Navigation:[/b] One-click to set a [b]Custom Map Pin[/b] to any saved location. [i]Works great with Autodrive![/i]
-[*][b]Time & Weather:[/b] Store a time of day and a weather state on a location. Left-click a teleport button to just teleport, right-click to teleport and set them. Off by default, and set per location. Hit [b]Use current[/b] in the Edit window to copy whatever the game is doing right now. [i]If another weather mod is holding a locked weather state, clear that lock first - it overrides everything.[/i]
-[*][b]Custom Weather States:[/b] Anything a weather mod adds shows up in the picker on its own. Save a location using a modded weather, remove that mod later, and the location still works - you get the time, the sky is set to sunny, and the weather comes back if you reinstall.
-[*][b]Unlock the Weather Cycle:[/b] Setting a weather state stops the game changing it. A button in Settings unlocks it again, or right-click the padlock in the footer readout.
-[*][b]Window Utils Support:[/b] With [url=https://www.nexusmods.com/cyberpunk2077/mods/26589]Window Utils[/url] installed, the SLM window snaps to that mod's grid, animates, and can be arranged alongside your other mod windows. Without it, nothing changes.
-[*][b]Teleport:[/b] Instantly teleport to any saved spot.
-[*][b]Remove Preset Locations:[/b] Uninstalled a preset? A button in Settings lists the presets whose file is gone and clears out the locations they left behind, one preset at a time. Any location you had edited yourself is kept and becomes your own, unless you tick the box to delete those too.
-[*][b]Translations:[/b] The mod follows your game's language, or one you pick in [b]Settings[/b]. Anything not yet translated shows in English. Adding a language takes one file - see the [b]Translating[/b] article. [i]Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] > [font=Courier New]language[/font] setting, because CET draws this window and loads one alphabet at a time.[/i]
+[*][b]Save Anywhere:[/b] Instantly record your position. Add custom names, descriptions, or let the mod auto-timestamp them.[/*]
+[*][b]Smart Organisation:[/b] Locations are automatically grouped by [b]District[/b] or [b]Category[/b], or shown as a flat [b]A-Z[/b] list.[/*]
+[*][b]Manual Coordinates:[/b] Save or teleport to a shared X/Y/Z (with optional Yaw) without typing a console command. Pastes CET teleport commands and AMM JSON too.[/*]
+[*][b]Favourites:[/b] Keep your most-used spots at the top of the list.[/*]
+[*][b]Custom Categories:[/b] Create your own categories (e.g., "Stunts", "Photos") and give them their own icons. Type a new category name while adding a location and click the symbol beside the box to pick its icon there and then. [b]Remove unused[/b] clears out any custom category nothing is filed under.[/*]
+[*][b]AMM Support:[/b] Import existing locations created for Appearance Menu Mod. [i]AMM is [b]not[/b] required for this to work.[/i][/*]
+[*][b]Search:[/b] Filter by name, district, or description.[/*]
+[*][b]Import / Export:[/b] Share locations with your choombas! Copy a single spot, a whole district, a set you pick yourself, or your entire database to the clipboard as a text string.[/*]
+[*][b]Navigation:[/b] One-click to set a [b]Custom Map Pin[/b] to any saved location. [i]Works great with Autodrive![/i][/*]
+[*][b]Time & Weather:[/b] Store a time of day and a weather state on a location. Left-click a teleport button to just teleport, right-click to teleport and set them. Off by default, and set per location. Hit [b]Use current[/b] in the Edit window to copy whatever the game is doing right now. [i]If another weather mod is holding a locked weather state, clear that lock first - it overrides everything.[/i][/*]
+[*][b]Custom Weather States:[/b] Anything a weather mod adds shows up in the picker on its own. Save a location using a modded weather, remove that mod later, and the location still works - you get the time, the sky is set to sunny, and the weather comes back if you reinstall.[/*]
+[*][b]Unlock the Weather Cycle:[/b] Setting a weather state stops the game changing it. A button in Settings unlocks it again, or right-click the padlock in the footer readout.[/*]
+[*][b]Window Utils Support:[/b] With [url=https://www.nexusmods.com/cyberpunk2077/mods/26589]Window Utils[/url] installed, the SLM window snaps to that mod's grid, animates, and can be arranged alongside your other mod windows. Without it, nothing changes.[/*]
+[*][b]Teleport:[/b] Instantly teleport to any saved spot.[/*]
+[*][b]Remove Preset Locations:[/b] Uninstalled a preset? A button in Settings lists the presets whose file is gone and clears out the locations they left behind, one preset at a time. Any location you had edited yourself is kept and becomes your own, unless you tick the box to delete those too.[/*]
+[*][b]Translations:[/b] The mod follows your game's language, or one you pick in [b]Settings[/b]. Anything not yet translated shows in English. Adding a language takes one file - see the [b]Translating[/b] article. [i]Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] > [font=Courier New]language[/font] setting, because CET draws this window and loads one alphabet at a time.[/i][/*]
 [*][b]Customisable:[/b]
-[list]
-[*]Adjust duplicate warning distance.
-[*]Choose if groups start Expanded or Collapsed.
-[*]Toggle extra UI details like raw coordinates.
-[*]Set how much the mod writes to the CET console.
-[*]Group locations by [b]District[/b], [b]Category[/b], or a flat [b]A-Z[/b] list.
+[list][/*]
+[*]Adjust duplicate warning distance.[/*]
+[*]Choose if groups start Expanded or Collapsed.[/*]
+[*]Toggle extra UI details like raw coordinates.[/*]
+[*]Set how much the mod writes to the CET console.[/*]
+[*]Group locations by [b]District[/b], [b]Category[/b], or a flat [b]A-Z[/b] list.[/*]
 [/list]
 [/list][line]
 [color=#ffff00][size=5][b]Installation[/b][/size][/color]
@@ -45,16 +45,16 @@ Ever found a preem photo spot, a hidden gem, or a great testing location, only t
 
 [b]How to Install:[/b]
 [list=1]
-[*]Download the mod.
+[*]Download the mod.[/*]
 [*]Extract the [font=Courier New]bin[/font] folder to your Cyberpunk 2077 root directory.
-[i]*Final Path should look like:* [font=Courier New]Cyberpunk 2077\bin\x64\plugins\cyber_engine_tweaks\mods\SimpleLocationManager\[/font][/i]
+[i]*Final Path should look like:* [font=Courier New]Cyberpunk 2077\bin\x64\plugins\cyber_engine_tweaks\mods\SimpleLocationManager\[/font][/i][/*]
 [/list]
 [line]
 [color=#ffff00][size=5][b]Usage[/b][/size][/color]
 [list=1]
-[*]Open the CET Overlay (chosen during CET install).
-[*]The [b]Simple Location Manager[/b] window will appear.
-[*]Click [b]"+"[/b] to save your current spot.
+[*]Open the CET Overlay (chosen during CET install).[/*]
+[*]The [b]Simple Location Manager[/b] window will appear.[/*]
+[*]Click [b]"+"[/b] to save your current spot.[/*]
 [/list]
 [line]
 [color=#ffff00][size=5][b]For Mod Authors: Create Presets[/b][/size][/color]
@@ -62,9 +62,9 @@ Want to publish a list of locations? (Hidden gems, photo spots, stash houses?)
 [b]Simple Location Manager[/b] supports [b]Presets[/b], which distribute locations as a plain text file.
 
 [list]
-[*]Create a [font=Courier New].txt[/font] file with your exported locations.
-[*]Users install your mod with the preset file in the [font=Courier New]presets[/font] folder, and it shows in the locations list.
-[*][b]Custom Categories Auto-Install:[/b] If you use a custom category (e.g., "My Stash" with a specific icon), it is [b]created automatically[/b] for the user when they load your preset.
+[*]Create a [font=Courier New].txt[/font] file with your exported locations.[/*]
+[*]Users install your mod with the preset file in the [font=Courier New]presets[/font] folder, and it shows in the locations list.[/*]
+[*][b]Custom Categories Auto-Install:[/b] If you use a custom category (e.g., "My Stash" with a specific icon), it is [b]created automatically[/b] for the user when they load your preset.[/*]
 [/list]
 [url=https://www.nexusmods.com/cyberpunk2077/articles/1960][b]Read the full guide on creating Presets here[/b][/url]
 [line]
@@ -72,10 +72,10 @@ Want to publish a list of locations? (Hidden gems, photo spots, stash houses?)
 [b]Simple Location Manager[/b] reads its interface text from JSON files. A translation is one file: drop it in the [font=Courier New]lang[/font] folder and SLM picks it up the next time the game starts.
 
 [list]
-[*]Copy [font=Courier New]en-us.json[/font] in the [font=Courier New]lang[/font] folder, name it for your language code, and translate the values.
-[*]The mod follows your game's language on its own, or pick one in [b]Settings[/b].
-[*]Only part of it done? Everything you have not translated shows in English.
-[*][i]Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] / [font=Courier New]language[/font] setting changed. CET draws this window and loads one alphabet at a time, which no mod can set for you.[/i]
+[*]Copy [font=Courier New]en-us.json[/font] in the [font=Courier New]lang[/font] folder, name it for your language code, and translate the values.[/*]
+[*]The mod follows your game's language on its own, or pick one in [b]Settings[/b].[/*]
+[*]Only part of it done? Everything you have not translated shows in English.[/*]
+[*][i]Cyrillic, Polish, Chinese, Japanese and Korean also need CET's own [font=Courier New]font[/font] / [font=Courier New]language[/font] setting changed. CET draws this window and loads one alphabet at a time, which no mod can set for you.[/i][/*]
 [/list]
 [url=https://www.nexusmods.com/cyberpunk2077/articles/2337][b]Read the full guide on Translations here[/b][/url]
 [line]
@@ -89,18 +89,18 @@ You can now import existing Appearance Menu Mod locations!
 [/i][/b]
 [list]
 [*][b]Bulk Import (For Appearance Menu Mod):[/b]
-[list=1]
-[*]Install the AMM location mod as per the mod's instructions. [i](Remember to endorse it!)[/i]
+[list=1][/*]
+[*]Install the AMM location mod as per the mod's instructions. [i](Remember to endorse it!)[/i][/*]
 [*]Copy the .json files from the AMM folder:
 [font=Courier New]bin\x64\plugins\cyber_engine_tweaks\mods\AppearanceMenuMod\User\Locations[/font]
 to the SLM import folder:
-[font=Courier New]bin\x64\plugins\cyber_engine_tweaks\mods\SimpleLocationManager\import[/font]
-[*]Load the game, open SLM > Settings Tab > Import Button > "AMM Bulk Import" tab.
-[*]Click "Scan Directory & Import".
+[font=Courier New]bin\x64\plugins\cyber_engine_tweaks\mods\SimpleLocationManager\import[/font][/*]
+[*]Load the game, open SLM > Settings Tab > Import Button > "AMM Bulk Import" tab.[/*]
+[*]Click "Scan Directory & Import".[/*]
 [/list]
 [/list]
 [list]
-[*][b]Manual Import:[/b] Paste the content of any AMM JSON file into the import box. It is detected and converted automatically.
+[*][b]Manual Import:[/b] Paste the content of any AMM JSON file into the import box. It is detected and converted automatically.[/*]
 [/list]
 [color=#ffff00][size=4][b]SLM Export Strings[/b][/size][/color]
 These strings can be shared with other users of the mod, or as a way to back up your list of locations (Export All Data in the Settings tab, or Export Selected to pick your own set).
@@ -131,30 +131,30 @@ Here are some examples that you can import to get started. [b][i]Check out the F
 [line]
 [color=#ffff00][size=5][b]Hints / Tips[/b][/size][/color]
 [list]
-[*]You can set a keybind in the [b]CET bindings[/b] to "[b]Quicksave[/b]" a location to return to without interrupting your gameplay.
-[*]All the buttons have a tooltip when you hover over them to see what they do
-[*]Left-click the orange [b]run[/b] button on any location to teleport, right-click it to teleport and apply that location's saved time and weather.
-[*]Right-click any district or category header to [b]Export[/b] it.
+[*]You can set a keybind in the [b]CET bindings[/b] to "[b]Quicksave[/b]" a location to return to without interrupting your gameplay.[/*]
+[*]All the buttons have a tooltip when you hover over them to see what they do[/*]
+[*]Left-click the orange [b]run[/b] button on any location to teleport, right-click it to teleport and apply that location's saved time and weather.[/*]
+[*]Right-click any district or category header to [b]Export[/b] it.[/*]
 [*]You can get the coordinates for your current location using the "Dump Coordinates" button in the settings tab.
-[list]
-[*]This outputs the coordinates to the CET Console.
-[*]This does [i]not[/i] add the current location to the list.
+[list][/*]
+[*]This outputs the coordinates to the CET Console.[/*]
+[*]This does [i]not[/i] add the current location to the list.[/*]
 [/list]
 [*]The [b]Dump District Info [/b]button will output your current district and subdistrict details to the console and the mods .log file
-[list]
-[*]This is useful for debugging
+[list][/*]
+[*]This is useful for debugging[/*]
 [/list]
 [/list]
 [line]
 [color=#ffff00][size=5][b]Known issues[/b][/size][/color]
 [list]
-[*]With a Map Waypoint Bug Fixes version older than 1.2.0, a map pin's GPS route appears only after you open the world map.
+[*]With a Map Waypoint Bug Fixes version older than 1.2.0, a map pin's GPS route appears only after you open the world map.[/*]
 [/list]
 [line]
 [color=#ffff00][size=5][b]Credits[/b][/size][/color]
 [list]
-[*][b]The Modding Community[/b] for documentation and support.
-[*][b][url=https://www.nexusmods.com/profile/Ka0ziun?gameId=3333]Ka0ziun [/url][/b]for super helpful suggestions and bouncing ideas back and forth.
-[*][b][url=https://www.nexusmods.com/profile/psiberx/mods]psiberx[/url][/b] for Codeware, which is what makes setting the weather possible.
-[*][b][url=https://www.nexusmods.com/profile/theCyanideX/mods]CyanideX[/url][/b] for Window Utils.
+[*][b]The Modding Community[/b] for documentation and support.[/*]
+[*][b][url=https://www.nexusmods.com/profile/Ka0ziun?gameId=3333]Ka0ziun [/url][/b]for super helpful suggestions and bouncing ideas back and forth.[/*]
+[*][b][url=https://www.nexusmods.com/profile/psiberx/mods]psiberx[/url][/b] for Codeware, which is what makes setting the weather possible.[/*]
+[*][b][url=https://www.nexusmods.com/profile/theCyanideX/mods]CyanideX[/url][/b] for Window Utils.[/*]
 [/list]
