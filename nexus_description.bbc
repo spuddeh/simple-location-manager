@@ -14,6 +14,7 @@
 [*][b]Custom categories[/b], each with its own icon. Make one while adding a location by typing its name and clicking the symbol beside the box. [b]Remove unused[/b] clears custom categories no location uses.[/*]
 [*][b]Map pins.[/b] One click sets a map pin on any saved location. With [url=https://www.nexusmods.com/cyberpunk2077/mods/32175]Map Waypoint Bug Fixes[/url] 1.2.0 or newer, its GPS route shows straight away, so autodrive can take you there.[/*]
 [*][b]Teleport[/b] to any saved location.[/*]
+[*][b]Same view.[/b] A location remembers how far up or down you were looking, and teleporting to it puts your view back. Use it to take before and after screenshots from the same angle. For a location saved before version 1.9.0, update its position once to add this.[/*]
 [*][b]Manual coordinates.[/b] Save or teleport to an X/Y/Z someone shared, with an optional yaw, without the console. Pasting a CET teleport command or AMM JSON fills in the fields.[/*]
 [*][b]Time and weather.[/b] A location can store a time of day and a weather state, each one optional. Left-click a location's teleport button to teleport, right-click it to teleport and apply them. [b]Use current[/b] in the Edit window copies what the game is showing now. A weather lock set by another weather mod overrides this, so clear that lock first.[/*]
 [*][b]Weather from other mods.[/b] Weather states other mods add appear in the picker. If that mod is removed later, the location still sets its time with a sunny sky, and its weather comes back when the mod does.[/*]
@@ -98,7 +99,7 @@ to SLM's import folder
 [/list]
 
 [color=#ffff00][size=4][b]SLM Export Strings[/b][/size][/color]
-An export string can be shared with other players, or kept as a backup of your list. [b]Export All Data[/b] in Settings exports everything, and [b]Export Selected[/b] exports a set you pick.
+An export string can be shared with other players, or kept as a backup of your list. [b]Export All Data[/b] in Settings exports everything, and [b]Export Selected[/b] exports a set you pick. Every export is copied to your clipboard automatically. If you want to save it permanently, paste it into a txt document or similar file.
 
 Some to import to get started. More are posted in the Forum.
 
