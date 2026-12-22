@@ -45,8 +45,11 @@ registerForEvent("onInit", function()
     -- A loaded save brings back the pins it was saved with, whatever this session set since,
     -- so the handle from before the load no longer says which pin is current.
     Observe("PlayerPuppet", "OnGameAttached", function()
+        Env.OnWorldAttached()
         Logic.InvalidateMappin()
     end)
+
+    Env.Init()
 
     Utils.Info("Ready.")
 end)
@@ -55,6 +58,7 @@ end)
 -- to the pin while the engine keeps it registered. Clearing on shutdown removes it.
 registerForEvent("onShutdown", function()
     Logic.ClearMappin()
+    Env.Shutdown()
 end)
 
 -- Register 'onOverlayOpen'
@@ -70,12 +74,16 @@ end)
 -- onDraw is on the render path, so it runs whether or not the CET overlay is open.
 -- That is why the weather hold ticks here and not from onUpdate, which stops while the
 -- overlay is up - which is exactly when a teleport happens.
+--
+-- Nothing is drawn while no world is loaded: the window reads the game on every frame.
 registerForEvent("onDraw", function()
+    if not Env.IsWorldReady() then return end
     Logic.Tick()
     UI.Draw()
 end)
 
 -- Register Keybind for Quick Save
 registerHotkey("SimpleLocationManager_QuickSave", "Quick Save Location", function()
+    if not Env.IsWorldReady() then return end
     Logic.QuickSaveLocation()
 end)

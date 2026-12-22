@@ -52,8 +52,66 @@ local function PrettyLabel(id)
     end))
 end
 
---- The weather system, or nil before the player is attached.
+-- Game.GetWeatherSystem() reads the world inside the engine, so calling it while no world
+-- is loaded is an access violation that neither a nil check nor pcall can catch. CET keeps
+-- firing onDraw through a save load, a checkpoint reload and a quit, so every game call on
+-- the draw path has to ask this first.
+local worldReady = false
+local sessionProxy = nil
+
+--- Whether a world is loaded and safe to query.
+---@return boolean
+function Env.IsWorldReady()
+    return worldReady
+end
+
+--- Close the gate before each world unload. Codeware's Session/BeforeEnd is the signal that
+--- comes while the game objects still exist; the callback is sticky because Codeware drops
+--- the others on every unload. Safe to call again until it succeeds.
+local function WatchWorldUnload()
+    if sessionProxy then return end
+
+    local ok, callbacks = pcall(function() return Game.GetCallbackSystem() end)
+    if not ok or not callbacks then return end
+
+    sessionProxy = NewProxy({
+        OnBeforeEnd = {
+            args = { "handle:GameSessionEvent" },
+            callback = function()
+                worldReady = false
+                Utils.Debug("World unloading, game calls paused.")
+            end
+        }
+    })
+    callbacks:RegisterCallback("Session/BeforeEnd",
+        sessionProxy:Target(), sessionProxy:Function("OnBeforeEnd"), true)
+end
+
+--- Start tracking the world. A CET reload during play runs onInit with a world already
+--- loaded and no attach event to come, so the player's presence decides the first answer.
+function Env.Init()
+    WatchWorldUnload()
+    worldReady = Game.GetPlayer() ~= nil
+end
+
+--- The player has attached, so the world behind it is loaded.
+function Env.OnWorldAttached()
+    WatchWorldUnload()
+    worldReady = true
+    Utils.Debug("World loaded, game calls resumed.")
+end
+
+--- Drop the sticky callback, which would otherwise outlive this Lua state on a CET reload.
+--- With no world loaded the game is quitting and there is nothing to outlive.
+function Env.Shutdown()
+    if not sessionProxy or not worldReady then return end
+    Game.GetCallbackSystem():UnregisterCallback("Session/BeforeEnd", sessionProxy:Target())
+    sessionProxy = nil
+end
+
+--- The weather system, or nil while no world is loaded.
 local function GetWeatherSystem()
+    if not worldReady then return nil end
     if not Game or not Game.GetWeatherSystem then return nil end
     return Game.GetWeatherSystem()
 end
@@ -162,6 +220,7 @@ end
 --- The current time of day.
 ---@return table|nil time { h, m, s }
 function Env.GetCurrentTime()
+    if not worldReady then return nil end
     if not Game or not Game.GetTimeSystem then return nil end
 
     local ts = Game.GetTimeSystem()
@@ -181,7 +240,7 @@ end
 ---@param time table { h, m, s }
 ---@return boolean applied
 function Env.SetTime(time)
-    if not time then return false end
+    if not time or not worldReady then return false end
     if not Game or not Game.GetTimeSystem then return false end
 
     local ts = Game.GetTimeSystem()
