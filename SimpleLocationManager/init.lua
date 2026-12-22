@@ -10,6 +10,7 @@ local UI = require("modules/ui")
 local Utils = require("modules/utils")
 local Impex = require("modules/impex")
 local Env = require("modules/env")
+local Camera = require("modules/camera")
 local Loc = require("modules/loc")
 
 -- Load the saved locations and settings
@@ -46,6 +47,7 @@ registerForEvent("onInit", function()
     -- so the handle from before the load no longer says which pin is current.
     Observe("PlayerPuppet", "OnGameAttached", function()
         Env.OnWorldAttached()
+        Camera.Cancel()
         Logic.InvalidateMappin()
     end)
 
@@ -58,6 +60,7 @@ end)
 -- to the pin while the engine keeps it registered. Clearing on shutdown removes it.
 registerForEvent("onShutdown", function()
     Logic.ClearMappin()
+    Camera.Shutdown()
     Env.Shutdown()
 end)
 
@@ -79,6 +82,7 @@ end)
 registerForEvent("onDraw", function()
     if not Env.IsWorldReady() then return end
     Logic.Tick()
+    Camera.Tick()
     UI.Draw()
 end)
 

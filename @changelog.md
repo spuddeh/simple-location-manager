@@ -2,7 +2,9 @@
 
 Notable changes to Simple Location Manager. Versioning is semantic (MAJOR.MINOR.PATCH). Preset companion files carry their own suffixed tags and track their history independently.
 
-## [Unreleased - v1.8.1]
+## [Unreleased - v1.9.0]
+- Feature: A location stores the first-person camera's pitch (`loc.camPitch`, V2 key `v`) and `Logic.TeleportTo` restores it. `loc.rot` is V's body, which stays level, so a teleport used to leave the view at whatever angle it was already at. `modules/camera.lua` reads it from `GetActiveCameraForward().z` and restores it by closing `pitchMin` / `pitchMax` onto the angle once V is within 3 m, because `gameFPPCameraComponent` has no pitch setter; the limits go back when the view reaches the angle, after 2 s at most, or on a CET reload.
+- Note: Not stored from a vehicle or Photo Mode, whose cameras are not V's. A location without it teleports as before, and an older version ignores the `v` key.
 - Fix: `Game.GetWeatherSystem()` faults inside the engine when no world is loaded, and CET keeps firing `onDraw` through a save load, a checkpoint reload and a quit. The footer readout and the weather hold both called it there. `Env` closes a gate on Codeware's `Session/BeforeEnd` (sticky, because Codeware drops other callbacks on every unload) and opens it on `PlayerPuppet.OnGameAttached`; `onDraw`, Quick Save and every time and weather call in `Env` check it.
 
 ## v1.8.0

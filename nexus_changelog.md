@@ -1,6 +1,7 @@
 # Nexus Changelogs for Simple Location Manager
 
-### [Unreleased - v1.8.1]
+### [Unreleased - v1.9.0]
+- New: A location remembers how far up or down you were looking, and teleporting to it puts your view back, so you can take before and after screenshots from the same angle. Update the position of a location you saved earlier to add this to it.
 - Fix: The game no longer crashes when a save or checkpoint reloads while the mod's window is open, for example when Removal Editor installs a preset.
 
 ### v1.8.0

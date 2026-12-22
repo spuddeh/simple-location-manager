@@ -184,6 +184,12 @@ local function MinifyLocation(loc)
         }
     end
 
+    -- Camera pitch, on its own key: an older version ignores a key it does not know, while a
+    -- pitch inside min.r would tilt V's body there.
+    if type(loc.camPitch) == "number" then
+        min.v = Round(loc.camPitch, 2)
+    end
+
     -- 5. Time and Weather (only present when the user saved them)
     -- Both keys are optional, so a reader that predates them ignores them and a
     -- location without them exports exactly as it always did.
@@ -247,6 +253,8 @@ local function ExpandLocation(min)
         loc.rot.pitch = 0
         loc.rot.yaw = min.r or 0
     end
+
+    loc.camPitch = tonumber(min.v)
 
     -- 5. Restore Time and Weather. Absent keys leave loc.env nil, which is what a
     -- location saved before these existed looks like.

@@ -12,6 +12,7 @@
 - [x] AMM Support: import Appearance Menu Mod locations.
 - [x] Map pins for saved locations, tracked with their GPS route at once when Map Waypoint Bug Fixes 1.2.0 or newer is installed (otherwise when the world map opens). Removed on replace, on clear and on shutdown, including pins a loaded save brought back, found by the ids kept in `mappins.json`, and released from the tracked waypoint slot only while that slot holds one of this mod's pins.
 - [x] Teleport to any saved location directly.
+- [x] The camera's pitch is stored with a location saved on foot in first person and restored by a teleport, so the view matches as well as the position and heading. Exports carry it.
 - [x] Time of day and weather stored per location, opt-in, applied by right-clicking a teleport button.
 - [x] Custom weather states read from the loaded environment, so weather mods are picked up automatically and a missing state is skipped rather than failing the teleport.
 - [x] Footer readout of the live game time and weather state, with a padlock when SLM is holding it (right-click to release) and a warning glyph when another mod has replaced it.

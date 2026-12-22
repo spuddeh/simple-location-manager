@@ -8,6 +8,7 @@
 
 local Utils = require("modules/utils")
 local Env = require("modules/env")
+local Camera = require("modules/camera")
 local L = require("modules/loc").L
 
 local Logic = {}
@@ -356,7 +357,7 @@ local function GenerateID()
 end
 
 --- Get Player State (Pos, Rot, District)
----@return table|nil state {pos, rot, district, subDistrict}
+---@return table|nil state {pos, rot, camPitch, district, subDistrict}
 function Logic.GetPlayerState()
     local player = Game.GetPlayer()
     if not player then return nil end
@@ -368,6 +369,8 @@ function Logic.GetPlayerState()
     return {
         pos = { x = pos.x, y = pos.y, z = pos.z, w = pos.w },
         rot = { pitch = rot.pitch, yaw = rot.yaw, roll = rot.roll },
+        -- rot is V's body, which stays level; how far V looks up or down is the camera's own.
+        camPitch = Camera.GetPitch(),
         district = locData.district,
         subDistrict = locData.subDistrict
     }
@@ -462,6 +465,7 @@ function Logic.CreateLocationData()
         subDistrict = state.subDistrict,
         pos = state.pos,
         rot = state.rot,
+        camPitch = state.camPitch,
         favorite = false,
         sourceType = "Manual Input",
         sourceDetail = ""
@@ -566,6 +570,8 @@ function Logic.ImportLocation(data, preserveId, sourceType, sourceDetail)
             existing.category = data.category or existing.category
             existing.pos = data.pos or existing.pos
             existing.rot = data.rot or existing.rot
+            -- The view belongs to the position it was taken from, so one never outlives the other.
+            if data.pos then existing.camPitch = data.camPitch end
             existing.district = Utils.DistrictEnum(data.district) or data.district or existing.district
             existing.subDistrict = Utils.DistrictEnum(data.subDistrict) or data.subDistrict or
                 existing.subDistrict
@@ -596,6 +602,7 @@ function Logic.ImportLocation(data, preserveId, sourceType, sourceDetail)
         subDistrict = Utils.DistrictEnum(data.subDistrict) or data.subDistrict or "Unknown",
         pos = data.pos,
         rot = data.rot or { pitch = 0, yaw = 0, roll = 0 },
+        camPitch = data.camPitch,
         env = data.env,
         favorite = false,
         sourceType = sourceType,
@@ -718,6 +725,7 @@ function Logic.UpdateLocationPosition(id)
             loc.subDistrict = state.subDistrict
             loc.pos = state.pos
             loc.rot = state.rot
+            loc.camPitch = state.camPitch
 
             Logic.MarkPresetEdited(loc)
 
@@ -747,6 +755,7 @@ function Logic.TeleportTo(loc, applyEnv)
     local rot = EulerAngles.new(loc.rot.roll, loc.rot.pitch, loc.rot.yaw)
 
     Game.GetTeleportationFacility():Teleport(player, pos, rot)
+    Camera.RestoreAt(loc.pos, loc.camPitch)
     Utils.Debug("Teleported to " .. loc.name)
 
     if applyEnv then

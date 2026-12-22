@@ -17,6 +17,7 @@
 * **Translations:** The interface follows the game's language, or one you pick in Settings. Adding a language is a single JSON file dropped in `lang/` - see the [translator guide](SimpleLocationManager/lang/TRANSLATING.md).
 * **Navigation:** One click to drop a custom Map Pin at any saved location.
 * **Teleport:** Instant teleport to any saved spot.
+* **Same View:** A location saved on foot remembers how far up or down you were looking, and teleporting restores it, for before and after screenshots from the same angle.
 * **Time & Weather:** A location can store a time of day and a weather state. Left-click a teleport button to teleport; right-click to teleport and set them. Opt-in per location. Weather states added by other mods are picked up automatically, and one that is no longer installed is skipped rather than failing the teleport. A weather mod holding its own locked state overrides this, and SLM says so rather than failing quietly.
 * **Live Readout:** The footer shows the current game time and weather state. A padlock appears when SLM is holding the weather - right-click it to unlock the weather cycle - and it turns red when another mod has taken it.
 * **Per-Save Persistence:** Your locations are tied to each save file.

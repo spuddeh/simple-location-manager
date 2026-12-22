@@ -16,10 +16,11 @@ This document outlines the internal logic used for processing the four distinct 
 | `d` / `s` / `c` | District / Sub-district / Category | An integer where the hardcoded map has the name, the raw string otherwise |
 | `p` | Position `[x, y, z]` | Rounded to 3 decimals; `w` is always 1.0 and is restored rather than stored |
 | `r` | Rotation | A bare number is Yaw; the array form `[roll, pitch, yaw]` appears only when roll or pitch is non-zero |
+| `v` | Camera pitch in degrees, negative looking down | Optional. Rounded to 2 decimals. Absent when the location was saved from a vehicle, in Photo Mode, from typed coordinates or by a version without it; teleporting then leaves the view alone |
 | `t` | Time `[h, m, s]` | Optional. Absent unless the user saved a time and weather snapshot |
 | `w` | Weather state id | Optional, e.g. `24h_weather_rain`. Absent when the snapshot has no weather |
 
-`t` and `w` are additive: a location without a snapshot exports exactly as it did before they
+`v`, `t` and `w` are additive: a location without them exports exactly as it did before they
 existed, and a reader that predates them ignores them. **That is why adding them did not bump the
 format version.** A `w` naming a state the current game does not have is detected on apply and
 skipped, leaving the time and the teleport intact - the id stays on the record, so it works again if
