@@ -92,6 +92,7 @@ end
 function Env.Init()
     WatchWorldUnload()
     worldReady = Game.GetPlayer() ~= nil
+    Utils.Debug("World ready at start: " .. tostring(worldReady) .. ", unload signal: " .. tostring(sessionProxy ~= nil))
 end
 
 --- The player has attached, so the world behind it is loaded.
