@@ -67,7 +67,7 @@ NEXUS_NAME = re.compile(r"^[a-zA-Z0-9 _'().-]+$")
 FILE_DESCRIPTION = (
     "Teleporting to a saved location now puts your view back at the same angle. Fixes a crash "
     "when a save reloads while the mod's window is open. Requires Codeware and Map Waypoint "
-    "Bug Fixes; Window Utils is optional."
+    "Bug Fixes, Window Utils is optional."
 )
 DESCRIPTION_LIMIT = 255
 

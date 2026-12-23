@@ -131,7 +131,7 @@ a reader who had supposedly seen 1.6.0 already, when nobody had.
 Paste this whole block into the GitHub Release body. Everything above the marker becomes the Nexus **file description**; everything below is appended to the page **changelog**, which splits on newlines - so the lines stay unwrapped and carry no `- ` prefix.
 
 ```
-Teleporting to a saved location now puts your view back at the same angle. Fixes a crash when a save reloads while the mod's window is open. Requires Codeware and Map Waypoint Bug Fixes; Window Utils is optional.
+Teleporting to a saved location now puts your view back at the same angle. Fixes a crash when a save reloads while the mod's window is open. Requires Codeware and Map Waypoint Bug Fixes, Window Utils is optional.
 <!-- nexus-description-end -->
 New: A location remembers how far up or down you were looking, and teleporting to it puts your view back, so you can take before and after screenshots from the same angle. Update the position of a location you saved earlier to add this to it.
 Fix: The game no longer crashes when a save or checkpoint reloads while the mod's window is open, for example when Removal Editor installs a preset.
