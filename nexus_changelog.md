@@ -131,21 +131,10 @@ a reader who had supposedly seen 1.6.0 already, when nobody had.
 Paste this whole block into the GitHub Release body. Everything above the marker becomes the Nexus **file description**; everything below is appended to the page **changelog**, which splits on newlines - so the lines stay unwrapped and carry no `- ` prefix.
 
 ```
-Adds translations and a cleanup for locations left behind by an uninstalled preset. Lazy Mode is gone - teleport is always available. Requires Codeware and Map Waypoint Bug Fixes; Window Utils is optional.
+Teleporting to a saved location now puts your view back at the same angle. Fixes a crash when a save reloads while the mod's window is open. Requires Codeware and Map Waypoint Bug Fixes; Window Utils is optional.
 <!-- nexus-description-end -->
-New: Translations. The mod follows your game's language, or one you pick in Settings. Anything not yet translated shows in English. Adding a language takes a single file in the mod's lang folder - see the Translating article.
-New: District names come from the game, so they appear in your own language and match the world map, in every language the game ships. Nothing needs translating for this - the names are the game's own.
-New: The categories the mod comes with are translated too. Categories you made yourself stay as you named them.
-New: Remove Preset Locations, in Settings. Uninstall a preset and its locations stay behind; this lists the presets whose file is gone and clears them out, one preset at a time. Tick a preset on the left and the right side names every location it would remove, so nothing goes without you seeing it first. A location you had edited yourself is listed separately and kept, becoming your own, unless you tick the box to delete those too.
-New: Remove unused, in the Category Manager. Lists the custom categories no location uses and clears the ones you tick. Default categories are never listed, and no location changes - the category just comes off the list you pick from. Handy right after clearing out a preset, since a preset brings its own categories with it.
-New: Export Selected gains a **Preset** dropdown. Pick a preset file and every location it brought in is ticked, ready to re-export as an update. Locations you have changed since installing it are included and counted for you, because the export replaces the preset file whole - anything left out would be dropped from it.
-New: Picking a category and naming a new one are two separate controls now, in both the Edit and Manual Coordinates windows. Pick from the dropdown, or type in the box below it to create one - typing greys the dropdown out, so which of the two you are about to save is always on screen.
-Removed: Lazy Mode. The teleport button is now on every location without turning anything on first. The Safety Protocol notice is still in Settings.
-Fix: Playing in a language other than English wrote that language's district names into your saved locations and into every export string. An export was then far longer than it needed to be, and a preset written in English showed up as a second group beside your own locations for the same district. Your existing locations are updated the first time you load this version.
-Fix: A location saved where the game reports only a top-level district was stored with no sub-district at all, even when the map already named one. It now falls back to that name, so the location sits under it instead of under General.
-Fix: A category whose name differed from one you already had only by capitals - "bar" where you have "Bar" - could be created as a second category, and deleting either one then removed both. Typing a name that already exists now uses the category you have, and says which.
-Note: Cyrillic, Polish, Czech, Turkish, Chinese, Japanese and Korean need CET's own font language setting changed, in its config.json. CET draws this window and loads one alphabet at a time, which is not something a mod can set.
-Minor code improvements
+New: A location remembers how far up or down you were looking, and teleporting to it puts your view back, so you can take before and after screenshots from the same angle. Update the position of a location you saved earlier to add this to it.
+Fix: The game no longer crashes when a save or checkpoint reloads while the mod's window is open, for example when Removal Editor installs a preset.
 ```
 
 ---
@@ -158,10 +147,14 @@ The history no longer fits one Nexus comment (5000 char limit), so it is 3 posts
 ```
 [color=#ffff00][size=5][b]- Changes -[/b][/size][/color]
 
-[b][size=3]Version 1.8.0[/size][/b]
-[list][*]New: With Map Waypoint Bug Fixes 1.2.0 or newer, setting a map pin shows its GPS route straight away, without opening the map.
-[*]Fix: Loading a save no longer leaves an old map pin behind that the mod cannot remove.
+[b][size=3]Version 1.9.0[/size][/b]
+[list][*]New: A location remembers how far up or down you were looking, and teleporting to it puts your view back, so you can take before and after screenshots from the same angle. Update the position of a location you saved earlier to add this to it.
+[*]Fix: The game no longer crashes when a save or checkpoint reloads while the mod's window is open, for example when Removal Editor installs a preset.
 [/list]
+[b][size=3]Version 1.8.0[/size][/b]
+[spoiler][list][*]New: With Map Waypoint Bug Fixes 1.2.0 or newer, setting a map pin shows its GPS route straight away, without opening the map.
+[*]Fix: Loading a save no longer leaves an old map pin behind that the mod cannot remove.
+[/list][/spoiler]
 [b][size=3]Version 1.7.1[/size][/b]
 [spoiler][list][*]Fix: A damaged locations or settings file no longer leaves the location list blank.
 [*]Fix: Saving can no longer leave your locations file half-written if the game closes or crashes during the save.
@@ -185,7 +178,7 @@ The history no longer fits one Nexus comment (5000 char limit), so it is 3 posts
 [/list][/spoiler]
 ```
 
-> Character count: 4088 / 5000
+> Character count: 4556 / 5000
 
 ### Comment 2 - older versions
 

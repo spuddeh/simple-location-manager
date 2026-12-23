@@ -2,7 +2,7 @@
 -- Mod Name: Simple Location Manager
 -- Author: Spuddeh
 -- Description: Core logic handling state, persistence, and game actions.
--- Mod Version: 1.8.0
+-- Mod Version: 1.9.0
 -- Credits: psiberx (CET Kit), community
 -------------------------------------------------------------------
 

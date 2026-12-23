@@ -42,7 +42,7 @@ CHANGELOG = os.path.join(HERE, os.pardir, "nexus_changelog.md")
 
 LIMIT = 5000
 PACK = 4500
-KEEP_TOGETHER = 1
+KEEP_TOGETHER = 4
 
 HEADER = "[color=#ffff00][size=5][b]- Changes -[/b][/size][/color]\n\n"
 CONT = "[i](Continued - older versions)[/i]\n\n"
@@ -65,8 +65,8 @@ NEXUS_NAME = re.compile(r"^[a-zA-Z0-9 _'().-]+$")
 # The file description field, capped by Nexus at 255 characters. The workflow truncates at a
 # word boundary and warns, so overrunning is quiet rather than loud.
 FILE_DESCRIPTION = (
-    "Adds translations and a cleanup for locations left behind by an uninstalled preset. "
-    "Lazy Mode is gone - teleport is always available. Requires Codeware and Map Waypoint "
+    "Teleporting to a saved location now puts your view back at the same angle. Fixes a crash "
+    "when a save reloads while the mod's window is open. Requires Codeware and Map Waypoint "
     "Bug Fixes; Window Utils is optional."
 )
 DESCRIPTION_LIMIT = 255
@@ -84,7 +84,7 @@ def read_sections(body):
     for m in re.finditer(r"^### (.+?)\n(.*?)(?=^### |\Z)", body, re.S | re.M):
         title, rest = m.group(1).strip(), m.group(2)
         unreleased = re.match(r"\[Unreleased - v(.+)\]$", title)
-        version = unreleased.group(1) if unreleased else title
+        version = unreleased.group(1) if unreleased else title.removeprefix("v")
         if not SLM_VERSION.match(version):
             continue
         bullets = [ln[2:].strip() for ln in rest.splitlines() if ln.startswith("- ")]
