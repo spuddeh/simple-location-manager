@@ -1,36 +1,16 @@
-"""Generate the two derived Nexus blocks from nexus_changelog.md.
+"""Generate the release body from nexus_changelog.md.
 
-Both destinations take a format that cannot be eyeballed from the prose above them, which is
-why each gets a generated block rather than a hand-edit:
-
-  ## Release body            pasted into the GitHub Release. The v3 changelog endpoint splits
-                             the text on NEWLINES, one line to one bullet, so the entries are
-                             emitted unwrapped and without a leading "- ". Markdown does not
-                             survive: a dash renders inside the bullet.
-
-  ## Stickied Comment BBCode posted by hand as comments on the mod page.
-
-The Nexus comment box holds 5000 characters and the history no longer fits in one, so the
-output is split across numbered posts. Splitting by hand is what let a post cross the limit
-twice, unnoticed until Nexus rejected it, so the count is computed rather than estimated.
+  ## Release body   pasted into the GitHub Release. The v3 changelog endpoint splits the text on
+                    NEWLINES, one line to one bullet, so the entries are emitted unwrapped and
+                    without a leading "- ". Markdown does not survive: a dash renders inside the
+                    bullet.
 
     python scripts/build-nexus-blocks.py
 
-Reads and rewrites both sections of nexus_changelog.md in place; the prose above them is left
-alone. Run it after ANY edit to a changelog entry.
+Rewrites that section of nexus_changelog.md in place; the prose above it is left alone. Run it
+after ANY edit to a changelog entry, and update FILE_DESCRIPTION for each release.
 
-Two rules are encoded here rather than left to whoever is editing:
-
-  KEEP_TOGETHER  how many of the newest versions must share the first post, whatever the
-                 packer would otherwise decide. Raise it when a release carries a version that
-                 was never uploaded on its own.
-
-  PACK           Packing stops at 4500, not 5000. A post that fits exactly today is one
-                 wording tweak away from not fitting, and the limit is only discovered at
-                 posting time.
-
-Preset releases (1.0.0joker and friends) are excluded: they track their own history and have
-never appeared in this comment.
+Preset releases (1.0.0joker and friends) are excluded: they track their own history.
 """
 
 import io
@@ -40,21 +20,11 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHANGELOG = os.path.join(HERE, os.pardir, "nexus_changelog.md")
 
-LIMIT = 5000
-PACK = 4500
-KEEP_TOGETHER = 4
-
-HEADER = "[color=#ffff00][size=5][b]- Changes -[/b][/size][/color]\n\n"
-CONT = "[i](Continued - older versions)[/i]\n\n"
 BODY_MARKER = "\n---\n## Release body"
-BBC_MARKER = "\n---\n## Stickied Comment BBCode"
 
 # A preset carries a per-file suffixed tag - "1.0.1apartments", "1.0.0kp" - and releases on its
-# own schedule. Those belong to the preset's file, not to this mod's page changelog, so the
-# sticky comment carries only SLM's own semver versions.
-#
-# Matched by SHAPE rather than listed. The list this replaces named three suffixed versions, and
-# a fourth added later went straight into the comment because nobody remembered to extend it.
+# own schedule. Those belong to the preset's file, not to this mod's page changelog.
+# Matched by shape, so a new suffix needs no edit here.
 SLM_VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 
 # Nexus v3 validates an artifact's display name and 422s the upload otherwise. It fails AFTER
@@ -93,27 +63,6 @@ def read_sections(body):
     return sections
 
 
-def block(version, bullets, spoiler):
-    """One version's BBCode. A [*] item carries no closing tag - that is the Nexus dialect."""
-    items = "".join("[*]%s\n" % b for b in bullets)
-    inner = "[list]%s[/list]" % items
-    if spoiler:
-        inner = "[spoiler]%s[/spoiler]" % inner
-    return "[b][size=3]Version %s[/size][/b]\n%s\n" % (version, inner)
-
-
-def pack(blocks):
-    comments, cur = [], HEADER
-    for i, blk in enumerate(blocks):
-        forced = i < KEEP_TOGETHER
-        if not forced and len(cur) + len(blk) > PACK and cur not in (HEADER, HEADER + CONT):
-            comments.append(cur.rstrip() + "\n")
-            cur = HEADER + CONT
-        cur += blk
-    comments.append(cur.rstrip() + "\n")
-    return comments
-
-
 def check_display_names():
     """Every artifact name Nexus will accept. Checked here because this script runs before a
     release by definition - the wording change that breaks a name is the same edit that brings
@@ -137,13 +86,6 @@ def main():
 
     s = io.open(CHANGELOG, encoding="utf-8").read()
     sections = read_sections(s.split("\n---\n## Notes")[0])
-
-    # Newest expanded, everything older behind a spoiler.
-    blocks = [block(v, b, i > 0) for i, (v, b) in enumerate(sections)]
-    for (v, _), blk in zip(sections, blocks):
-        print("   block %-12s %5d chars" % (v, len(blk)))
-
-    comments = pack(blocks)
 
     # ---- Release body ----------------------------------------------------------------
     # One line per entry, unwrapped, no leading dash: the changelog endpoint splits on
@@ -172,27 +114,7 @@ def main():
     )
     out.append("\n```\n%s```\n" % body_text)
 
-    out.append(BBC_MARKER + "\n")
-    if len(comments) > 1:
-        out.append(
-            "\nThe history no longer fits one Nexus comment (5000 char limit), so it is %d posts. "
-            "Post the last one first and work back, so the newest sits at the top of the thread.\n"
-            % len(comments)
-        )
-
-    failed = False
-    for i, c in enumerate(comments):
-        label = "Comment %d - current" % (i + 1) if i == 0 else "Comment %d - older versions" % (i + 1)
-        out.append("\n### %s\n\n```\n%s```\n\n> Character count: %d / %d\n" % (label, c, len(c), LIMIT))
-        status = "OK" if len(c) <= LIMIT else "OVER LIMIT"
-        print("Comment %d: %5d / %d  %s" % (i + 1, len(c), LIMIT, status))
-        failed = failed or len(c) > LIMIT
-
-    if failed:
-        raise SystemExit("a comment is over the %d character limit; nothing written" % LIMIT)
-
     io.open(CHANGELOG, "w", encoding="utf-8", newline="").write(s.split(BODY_MARKER)[0] + "".join(out))
-    print("versions included:", ", ".join(v for v, _ in sections))
     print("written:", os.path.normpath(CHANGELOG))
 
 

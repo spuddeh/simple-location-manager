@@ -78,20 +78,15 @@ at the zip root exactly as the game expects.
    neither the page version nor the page changelog. Page 26454 belongs to `slm` and page 26743 to
    `jnve`; a preset's `1.0.0kp`-style version is a file version and nothing more.
 
-5. **Both Nexus-bound blocks are generated, not hand-written.** Run this after **any** changelog
-   wording change, not only at release:
+5. **The release body is generated, not hand-written.** Set `FILE_DESCRIPTION` in the script for the
+   release, and run it after **any** changelog wording change:
    ```pwsh
    python scripts/build-nexus-blocks.py
    ```
-   It rewrites two sections of `nexus_changelog.md` in place, and refuses to write if either
-   overruns its limit:
-   - **`## Release body`** - paste it whole into the GitHub Release. The changelog endpoint
-     **splits on newlines**, one line to one bullet, so entries are emitted unwrapped and with
-     no `- ` prefix; a dash would render inside the bullet. It carries the newest two versions,
-     because 1.6.0 was never uploaded on its own.
-   - **`## Stickied Comment BBCode`** - posted by hand as comments on the mod page, split across
-     posts to stay under the 5000-character limit. Post the last one first and work back, so the
-     newest sits at the top of the thread.
+   It rewrites the `## Release body` section of `nexus_changelog.md` in place, and refuses to write if
+   the file description is over 255 characters. Paste the block whole into the GitHub Release. The
+   changelog endpoint **splits on newlines**, one line to one bullet, so entries are emitted unwrapped
+   and with no `- ` prefix; a dash would render inside the bullet. It carries the newest version only.
 
 You can also run it manually from the **Actions** tab (workflow_dispatch) with `artifact` +
 `version` inputs (and an optional existing `tag` to attach the zip to).
