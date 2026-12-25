@@ -7,6 +7,7 @@ Notable changes to Simple Location Manager. Versioning is semantic (MAJOR.MINOR.
 - Fix: `Impex.ImportFromAMMDirectory` saved per file for the same reason, and now saves once. `ProcessImportDataArray` already saved at the end, so its per-location saves were redundant.
 - Note: The rapid rewrites also filled one log with `Failed to replace ... newPath is invalid` errors: `WriteJsonFile` could not move the old file aside, so the replacing rename was refused.
 - Note: Checked offline under LuaJIT with CET's `json.lua` and 425 locations. Unchanged start: 850 writes before, 0 after. First start: 852 before, 4 after. A changed preset entry still applies, edited locations stay protected, favourites survive, a broken ID is resynced and a deleted preset location comes back, as before.
+- Note: Measured in Testing on game 2.5 with a 425-location preset and 488 locations in total, timing `LoadPresets` at game start. Unchanged start: 3.335 s with the 1.9.0 code, 0.087 s with this. Adding all 425: 0.327 s.
 
 ## v1.9.0
 - Feature: A location stores the first-person camera's pitch (`loc.camPitch`, V2 key `v`) and `Logic.TeleportTo` restores it. `loc.rot` is V's body, which stays level, so a teleport used to leave the view at whatever angle it was already at. `modules/camera.lua` reads it from `GetActiveCameraForward().z` and restores it by closing `pitchMin` / `pitchMax` onto the angle once V is within 3 m, because `gameFPPCameraComponent` has no pitch setter; the limits go back when the view reaches the angle, after 2 s at most, or on a CET reload.
