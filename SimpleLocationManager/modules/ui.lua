@@ -2,7 +2,7 @@
 -- Mod Name: Simple Location Manager
 -- Author: Spuddeh
 -- Description: Simple Location Manager UI module.
--- Mod Version: 1.9.0
+-- Mod Version: 1.9.1
 -- Credits: psiberx (CET Kit), community
 -------------------------------------------------------------------
 
@@ -19,7 +19,7 @@ local Loc = require("modules/loc")
 local L = Loc.L
 
 local MOD_NAME = "Simple Location Manager"
-local MOD_VERSION = "1.9.0"
+local MOD_VERSION = "1.9.1"
 local MODAL_PREFIX = "SLM - "
 
 -- Icon a category gets when it is created without one being picked.

@@ -2,7 +2,7 @@
 -- Mod Name: Simple Location Manager
 -- Author: Spuddeh
 -- Description: Import/Export module using Base64 encoded JSON strings.
--- Mod Version: 1.9.0
+-- Mod Version: 1.9.1
 -- Credits: psiberx (CET Kit), community
 -------------------------------------------------------------------
 local Impex = {}
@@ -528,6 +528,10 @@ function Impex.ImportFromAMMDirectory(path)
         end
     end
 
+    if report.imported > 0 then
+        Logic.Save()
+    end
+
     return report
 end
 
@@ -687,14 +691,23 @@ function Impex.ProcessImportDataArray(dataArray, sourceType, sourceDetail, custo
     return report
 end
 
---- Load Presets from presets/ directory
+--- Load Presets from presets/ directory.
+--- This runs on every start and every CET reload, so it saves only when a preset file holds
+--- something the stored locations do not, and then once for all of them.
 function Impex.LoadPresets()
     local path = Impex.PRESETS_PATH
     local files = dir(path)
     if not files then return end
 
     local count = 0
+    local changedCount = 0
     Utils.Debug("Scanning presets...")
+
+    local function Sync(pLoc, fileName)
+        local _, changed = Logic.ImportLocation(pLoc, true, "SLM Preset", fileName)
+        count = count + 1
+        return changed
+    end
 
     for _, fileInfo in ipairs(files) do
         if string.find(fileInfo.name, "%.txt$") then
@@ -759,8 +772,7 @@ function Impex.LoadPresets()
                                         Utils.Info("[SKIP] Protected User-Edited Location: " ..
                                             existing.name)
                                     else
-                                        Logic.ImportLocation(pLoc, true, "SLM Preset", fileInfo.name)
-                                        count = count + 1
+                                        if Sync(pLoc, fileInfo.name) then changedCount = changedCount + 1 end
                                     end
                                 elseif posMatch and conflictLoc then
                                     -- CONFLICT or BROKEN LINK?
@@ -788,14 +800,14 @@ function Impex.LoadPresets()
                                         -- The existing ID is restored to the Preset ID, then updated.
                                         Utils.Info("[FIX] Resyncing ID for location: " .. conflictLoc.name)
 
-                                        conflictLoc.id = pLoc.id                                      -- Restore Link
-                                        Logic.ImportLocation(pLoc, true, "SLM Preset", fileInfo.name) -- Now performs valid update
-                                        count = count + 1
+                                        -- The new ID has to be saved even where nothing else differs.
+                                        conflictLoc.id = pLoc.id
+                                        Sync(pLoc, fileInfo.name)
+                                        changedCount = changedCount + 1
                                     end
                                 else
                                     -- NEW IMPORT (Preserve ID!)
-                                    Logic.ImportLocation(pLoc, true, "SLM Preset", fileInfo.name)
-                                    count = count + 1
+                                    if Sync(pLoc, fileInfo.name) then changedCount = changedCount + 1 end
                                 end
                             end
                         end
@@ -805,8 +817,12 @@ function Impex.LoadPresets()
         end
     end
 
+    if changedCount > 0 then
+        Logic.Save()
+    end
+
     if count > 0 then
-        Utils.Info("Loaded " .. count .. " preset locations.")
+        Utils.Info("Loaded " .. count .. " preset locations, " .. changedCount .. " new or changed.")
     end
 end
 

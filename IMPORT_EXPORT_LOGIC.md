@@ -81,7 +81,7 @@ the weather mod that defined it comes back.
     * **Condition: ID Match (A)**
         * **Check Protection**: Does `existing.sourceType` contain `(Edited)`?
             * **YES (Edited)**: SKIP. Log: `[SKIP] Protected User-Edited Location`.
-            * **NO (Synced)**: UPDATE. Syncs name, description, category, and position. Log: `Synced Preset Location`.
+            * **NO (Synced)**: UPDATE. Syncs name, description, category, and position. Log: `Synced Preset Location`. A location that already matches is left alone.
 
     * **Condition: Position Match (B) - "Conflict"**
         * **Check Protection**: Does `conflictLoc.sourceType` contain `(Edited)`?
@@ -97,6 +97,8 @@ the weather mod that defined it comes back.
         * **Action**: `Logic.ImportLocation(..., preserveId=true)`.
         * **Result**: Creates a NEW location using the **Preset's ID**.
         * **Benefit**: This ensures that even on a fresh install, the database ID matches the preset file, allowing future updates to sync correctly via Step A.
+
+4. **Saving**: `Logic.ImportLocation` never saves. `LoadPresets` saves once at the end, and only if a location was new, changed or resynced, so a start with unchanged presets writes nothing.
 
 ---
 

@@ -2,7 +2,7 @@
 -- Mod Name: Simple Location Manager
 -- Author: Spuddeh
 -- Description: Reads and restores how far up or down V is looking.
--- Mod Version: 1.9.0
+-- Mod Version: 1.9.1
 -------------------------------------------------------------------
 
 local Env = require("modules/env")

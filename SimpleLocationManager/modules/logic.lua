@@ -2,7 +2,7 @@
 -- Mod Name: Simple Location Manager
 -- Author: Spuddeh
 -- Description: Core logic handling state, persistence, and game actions.
--- Mod Version: 1.9.0
+-- Mod Version: 1.9.1
 -- Credits: psiberx (CET Kit), community
 -------------------------------------------------------------------
 
@@ -538,13 +538,38 @@ function Logic.AddLocation(arg1, arg2, arg3)
     return loc
 end
 
+-- What a preset owns on a location it brought in. `favorite` is the player's and is not here.
+local SYNCED_FIELDS = {
+    "name", "description", "category", "pos", "rot", "camPitch",
+    "district", "subDistrict", "env", "sourceType", "sourceDetail"
+}
+
+--- Compare two stored values, tables by content. Numbers get a tolerance because
+--- json.encode writes 14 significant digits, so a long one does not read back exactly.
+local function SameValue(a, b)
+    if type(a) == "number" and type(b) == "number" then return math.abs(a - b) <= 1e-6 end
+    if type(a) ~= "table" or type(b) ~= "table" then return a == b end
+
+    for k, v in pairs(a) do
+        if not SameValue(v, b[k]) then return false end
+    end
+    for k in pairs(b) do
+        if a[k] == nil then return false end
+    end
+    return true
+end
+
 ---Imports a location object directly
 ---@param data table Location data (name, pos, rot, etc)
 ---@param preserveId boolean|nil If true, attempts to update existing ID instead of generating new
 ---@param sourceType string|nil Source of import (e.g., "SLM String", "SLM Preset", "AMM Import")
 ---@param sourceDetail string|nil Detail (e.g. filename)
----@return table newLoc
+---@return table loc
+---@return boolean changed False when the location already held exactly this data
 --- Import a location from outside - a pasted string, a preset file, an AMM export.
+---
+--- **This does not save.** Every caller imports in a loop, and a save rewrites every location,
+--- so the caller calls Logic.Save once after its loop when anything changed.
 ---
 --- **A district arriving here is a NAME as often as an identifier.** A V1 batch carries the
 --- district exactly as it was written, and a preset is usually one; only a V2 string is
@@ -561,29 +586,36 @@ function Logic.ImportLocation(data, preserveId, sourceType, sourceDetail)
             -- 1b. User Edit Protection
             if existing.sourceType and string.find(existing.sourceType, "%(Edited%)") then
                 Utils.Info("[SKIP] Protected User-Edited Location: " .. existing.name)
-                return existing
+                return existing, false
             end
 
-            -- Update existing record
-            existing.name = data.name or existing.name
-            existing.description = data.description or existing.description
-            existing.category = data.category or existing.category
-            existing.pos = data.pos or existing.pos
-            existing.rot = data.rot or existing.rot
+            local updated = {
+                name = data.name or existing.name,
+                description = data.description or existing.description,
+                category = data.category or existing.category,
+                pos = data.pos or existing.pos,
+                rot = data.rot or existing.rot,
+                camPitch = existing.camPitch,
+                district = Utils.DistrictEnum(data.district) or data.district or existing.district,
+                subDistrict = Utils.DistrictEnum(data.subDistrict) or data.subDistrict or
+                    existing.subDistrict,
+                env = data.env or existing.env,
+                sourceType = sourceType,
+                sourceDetail = sourceDetail
+            }
             -- The view belongs to the position it was taken from, so one never outlives the other.
-            if data.pos then existing.camPitch = data.camPitch end
-            existing.district = Utils.DistrictEnum(data.district) or data.district or existing.district
-            existing.subDistrict = Utils.DistrictEnum(data.subDistrict) or data.subDistrict or
-                existing.subDistrict
-            existing.env = data.env or existing.env
+            if data.pos then updated.camPitch = data.camPitch end
 
-            -- Metadata Update
-            existing.sourceType = sourceType
-            existing.sourceDetail = sourceDetail
+            local changed = false
+            for _, field in ipairs(SYNCED_FIELDS) do
+                if not SameValue(existing[field], updated[field]) then
+                    existing[field] = updated[field]
+                    changed = true
+                end
+            end
 
-            Logic.Save()
-            Utils.Debug("Synced Preset Location: " .. existing.name)
-            return existing
+            if changed then Utils.Debug("Synced Preset Location: " .. existing.name) end
+            return existing, changed
         end
     end
 
@@ -609,9 +641,8 @@ function Logic.ImportLocation(data, preserveId, sourceType, sourceDetail)
         sourceDetail = sourceDetail
     }
     table.insert(Logic.locations, loc)
-    Logic.Save()
     Utils.Debug("Imported Location: " .. loc.name)
-    return loc
+    return loc, true
 end
 
 --- Get Location by ID

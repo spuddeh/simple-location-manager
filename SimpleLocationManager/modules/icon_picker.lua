@@ -2,7 +2,7 @@
 -- Mod Name: Simple Location Manager
 -- Author: Spuddeh
 -- Description: Helper module for selecting icons from CET IconGlyphs.
--- Mod Version: 1.9.0
+-- Mod Version: 1.9.1
 -------------------------------------------------------------------
 
 local IconPicker = {}
