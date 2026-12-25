@@ -2,7 +2,7 @@
 
 Notable changes to Simple Location Manager. Versioning is semantic (MAJOR.MINOR.PATCH). Preset companion files carry their own suffixed tags and track their history independently.
 
-## [Unreleased - v1.9.1]
+## v1.9.1
 - Fix: `Logic.ImportLocation` called `Logic.Save` for every location, and `Impex.LoadPresets` runs it over every preset location on every start and CET reload, so `settings.json` and `locations.json` were each rewritten once per preset location whether or not anything differed. A user with 425 preset locations measured about 16 s. `ImportLocation` no longer saves: it compares the preset-owned fields (`SYNCED_FIELDS`), returns whether anything changed, and each caller saves once after its loop. `LoadPresets` saves only when a location is new, changed or had its ID resynced.
 - Fix: `Impex.ImportFromAMMDirectory` saved per file for the same reason, and now saves once. `ProcessImportDataArray` already saved at the end, so its per-location saves were redundant.
 - Note: The rapid rewrites also filled one log with `Failed to replace ... newPath is invalid` errors: `WriteJsonFile` could not move the old file aside, so the replacing rename was refused.

@@ -35,9 +35,8 @@ NEXUS_NAME = re.compile(r"^[a-zA-Z0-9 _'().-]+$")
 # The file description field, capped by Nexus at 255 characters. The workflow truncates at a
 # word boundary and warns, so overrunning is quiet rather than loud.
 FILE_DESCRIPTION = (
-    "Teleporting to a saved location now puts your view back at the same angle. Fixes a crash "
-    "when a save reloads while the mod's window is open. Requires Codeware and Map Waypoint "
-    "Bug Fixes, Window Utils is optional."
+    "Fixes a long freeze when the game starts or CET mods are reloaded with large location "
+    "presets installed. Requires Codeware and Map Waypoint Bug Fixes, Window Utils is optional."
 )
 DESCRIPTION_LIMIT = 255
 
